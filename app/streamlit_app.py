@@ -44,6 +44,22 @@ DOC_DISPLAY_NAMES: dict[str, str] = {
     "BLA_AMEND_2026": "Bangladesh Labour (Amendment) Act, 2026",
 }
 
+PIPELINE_DISPLAY_NAMES: dict[str, str] = {
+    "E1": "E1 — Baseline RAG",
+    "E2": "E2 — Full MAIN-RAG",
+    "E2a": "E2a — Hybrid + 2026 Linker",
+    "E2b": "E2b — Filter + Verifier",
+    "E2-NoAmend": "E2-NoAmend — No 2026 Linker",
+}
+
+PIPELINE_DESCRIPTIONS: dict[str, str] = {
+    "E2": "All 4 Agents (Planner, Analyst, Critical Reviewer loop, Verifier) + Hybrid RRF + 2026 Amendment Linker + logprobs Adaptive Filter + Quote Guardrail.",
+    "E1": "Conventional single-agent RAG baseline: dense-only top-5 retrieval (BAAI/bge-m3) with 1 LLM call and no 2026 linker or verification.",
+    "E2a": "Agent 1 (Planner) + Hybrid BM25/Dense (RRF) + 2026 Amendment Linker + Agent 2 (Analyst). No adaptive filter, reviewer, or verifier.",
+    "E2b": "Hybrid (RRF) + 2026 Linker + MAIN-RAG Adaptive Filter + Agent 2 (Analyst) + Agent 4 (Verifier & Quote Guardrail). No Agent 3 reviewer loop.",
+    "E2-NoAmend": "Full 4-agent cyclic MAIN-RAG with Adaptive Filter and Quote Guardrail, but with the deterministic 2026 Amendment Linker disabled.",
+}
+
 PRESET_CASES: dict[str, dict[str, str]] = {
     "Custom Input": {"question": "", "policy": ""},
     "Maternity Leave (16 wks vs 2026 Amendment Act 120 days)": {
@@ -487,16 +503,12 @@ def main() -> None:
         st.header("Control Panel")
         pipeline_mode = st.selectbox(
             "Active Pipeline",
-            options=["E2", "E1", "E2a", "E2b", "E2-NoAmend"],
-            index=0,
-            help=(
-                "E2: Full MAIN-RAG (Planner + Hybrid + 2026 Linker + Adaptive Filter + Analyst + Reviewer + Verifier)\n"
-                "E1: Dense-only Single-Agent Baseline\n"
-                "E2a: Hybrid + 2026 Linker + Analyst (no filter/reviewer/verifier)\n"
-                "E2b: Hybrid + 2026 Linker + Filter + Analyst + Verifier (no reviewer loop)\n"
-                "E2-NoAmend: Full MAIN-RAG without 2026 Amendment Linker"
-            ),
+            options=list(PIPELINE_DISPLAY_NAMES.keys()),
+            index=1,
+            format_func=lambda k: PIPELINE_DISPLAY_NAMES[k],
+            help="\n\n".join(f"**{k}:** {v}" for k, v in PIPELINE_DESCRIPTIONS.items()),
         )
+        st.caption(PIPELINE_DESCRIPTIONS[pipeline_mode])
         compare_e1_e2 = st.checkbox(
             "Side-by-Side: Compare E1 vs E2",
             value=False,
@@ -527,9 +539,28 @@ def main() -> None:
         st.markdown(f"- **Indexed Chunks:** `{len(chunks_by_id)}`")
         st.markdown(f"- **Max Reviewer Loops:** `{settings.main_rag.max_iterations}`")
 
+        with st.expander("📖 Agents Quick Guide", expanded=False):
+            st.markdown(
+                f"**Agent 1 — Query Planner** (`{settings.llm.model_for('query_planner')}`)\n"
+                "Decomposes the question & policy clause into statutory sub-queries.\n\n"
+                f"**MAIN-RAG Adaptive Filter** (`{settings.llm.model_for('adaptive_filter')}`)\n"
+                "Scores passages via `logprobs` (`τ_q = μ_q - α·σ_q`) to prune noise.\n\n"
+                f"**Agent 2 — Compliance Analyst** (`{settings.llm.model_for('compliance_analyst')}`)\n"
+                "Drafts gap analysis, status, and statutory citations.\n\n"
+                f"**Agent 3 — Critical Reviewer** (`{settings.llm.model_for('critical_reviewer')}`)\n"
+                "Audits the draft for missed provisos/2026 amendments and triggers re-retrieval.\n\n"
+                f"**Agent 4 — Evidence Verifier** (`{settings.llm.model_for('evidence_verifier')}`)\n"
+                "Produces final verdict + programmatic verbatim quote guardrail."
+            )
+
     # ── Main Tabs ──
-    tab_check, tab_audit, tab_lookup = st.tabs(
-        ["🔍 Targeted Compliance Check", "📄 Full Policy PDF Audit", "📚 Statutory Lookup"]
+    tab_check, tab_audit, tab_lookup, tab_docs = st.tabs(
+        [
+            "🔍 Targeted Compliance Check",
+            "📄 Full Policy PDF Audit",
+            "📚 Statutory Lookup",
+            "📖 System Docs & Agents",
+        ]
     )
 
     # ── Tab 1: Targeted Compliance Check ──
@@ -700,6 +731,84 @@ def main() -> None:
                     with st.expander(f"Authoritative Bangla Text — {_format_chunk_label(ch.chunk_id, chunks_by_id)}"):
                         st.write(ch.text_bn)
                 st.divider()
+
+    # ── Tab 4: System Docs & Agents ──
+    with tab_docs:
+        st.header("System Architecture & Agent Documentation")
+        st.markdown(
+            "**LEXBD-MAIN-RAG** is a Multi-Agent Filtering Retrieval-Augmented Generation (MAIN-RAG) "
+            "system for evidence-based compliance analysis against **Bangladesh Labor Law**."
+        )
+
+        st.subheader("1. Multi-Agent Pipeline & Active Models")
+        agent_docs = [
+            {
+                "Stage": "Agent 1 — Query Planner",
+                "Active Model": settings.llm.model_for("query_planner"),
+                "Role": "Decomposes the user question and HR policy clause into focused statutory sub-queries and legal domains. On re-retrieval loops, incorporates Agent 3's follow-up queries.",
+            },
+            {
+                "Stage": "Hybrid Retriever + 2026 Linker",
+                "Active Model": f"{settings.embeddings.model_name} + BM25 (RRF)",
+                "Role": "Fuses bilingual English/Bangla BM25 and dense ChromaDB search via Reciprocal Rank Fusion (k=60), then deterministically attaches linked 2026 Amendment Act sections and flags conflicting BLR 2015 rules.",
+            },
+            {
+                "Stage": "MAIN-RAG Adaptive Filter (Judge)",
+                "Active Model": settings.llm.model_for("adaptive_filter"),
+                "Role": f"Scores candidate passages in parallel using DeepSeek logprobs (log P(Yes) - log P(No)) with dynamic threshold τ_q = μ_q - α·σ_q (current α={alpha:.1f}) and automatic 1–5 rubric fallback, pruning noisy passages while preserving linked 2026 amendments.",
+            },
+            {
+                "Stage": "Agent 2 — Compliance Analyst",
+                "Active Model": settings.llm.model_for("compliance_analyst"),
+                "Role": "Evaluates the HR policy clause against the filtered statutory passages to draft an initial compliance status, severity, gap analysis, and cited sections.",
+            },
+            {
+                "Stage": "Agent 3 — Critical Reviewer",
+                "Active Model": settings.llm.model_for("critical_reviewer"),
+                "Role": f"Adversarial judge that audits Agent 2's draft for missed provisos, overlooked 2026 amendments, or weak reasoning. Can trigger up to {settings.main_rag.max_iterations} targeted re-retrieval loops back to Agent 1.",
+            },
+            {
+                "Stage": "Agent 4 — Evidence Verifier",
+                "Active Model": settings.llm.model_for("evidence_verifier"),
+                "Role": "Synthesizes the final compliance report and runs a deterministic programmatic guardrail checking every cited chunk ID and verbatim supporting quote against the retrieved statutory text.",
+            },
+        ]
+        for item in agent_docs:
+            st.markdown(
+                f"**{item['Stage']}** · Model: `{item['Active Model']}`  \n"
+                f"{item['Role']}"
+            )
+            st.divider()
+
+        st.subheader("2. Pipelines & Ablation Variants")
+        for k in PIPELINE_DISPLAY_NAMES:
+            st.markdown(f"- **{PIPELINE_DISPLAY_NAMES[k]}:** {PIPELINE_DESCRIPTIONS[k]}")
+
+        st.subheader("3. Indexed Legal Corpus")
+        c1, c2, c3 = st.columns(3)
+        c1.info(
+            "**Bangladesh Labour Act, 2006 (up to 2018)**\n\n"
+            "320 statutory sections — primary labor law baseline."
+        )
+        c2.info(
+            "**Bangladesh Labour Rules, 2015**\n\n"
+            "356 rules, 7 schedules, and 81 form stubs (14 rules auto-flagged as conflicting with 2026 amendments)."
+        )
+        c3.info(
+            "**Bangladesh Labour (Amendment) Act, 2026**\n\n"
+            "Act No. 43 of 2026 — 58 Bangla sections extracted via EasyOCR + cached English translation. "
+            "49 BLA 2006 sections deterministically linked. Per Section 354, Bangla text prevails."
+        )
+
+        st.subheader("4. 48-Case Benchmark Summary")
+        bench_rows = [
+            {"Pipeline": "E1 (Baseline)", "Status Acc": "0.5625", "Macro-F1": "0.4522", "Keyword Recall": "0.6719", "Section F1": "0.5403", "Recall@5": "0.6580", "2026 Amend Recall": "0.2174", "Quote Match": "—"},
+            {"Pipeline": "E2a (chat)", "Status Acc": "0.7708", "Macro-F1": "0.5723", "Keyword Recall": "0.7076", "Section F1": "0.5720", "Recall@5": "0.7222", "2026 Amend Recall": "0.9565", "Quote Match": "—"},
+            {"Pipeline": "E2b (chat)", "Status Acc": "0.6875", "Macro-F1": "0.4751", "Keyword Recall": "0.7882", "Section F1": "0.6609", "Recall@5": "0.7865", "2026 Amend Recall": "0.9565", "Quote Match": "0.9251"},
+            {"Pipeline": "E2 (chat)", "Status Acc": "0.6875", "Macro-F1": "0.5230", "Keyword Recall": "0.7736", "Section F1": "0.6483", "Recall@5": "0.7760", "2026 Amend Recall": "0.9130", "Quote Match": "0.9385"},
+            {"Pipeline": "E2 (A3: v4-pro)", "Status Acc": "0.7292", "Macro-F1": "0.5212", "Keyword Recall": "0.8090", "Section F1": "0.6617", "Recall@5": "0.7969", "2026 Amend Recall": "0.9565", "Quote Match": "0.8994"},
+        ]
+        st.dataframe(bench_rows, use_container_width=True, hide_index=True)
 
 
 if __name__ == "__main__":

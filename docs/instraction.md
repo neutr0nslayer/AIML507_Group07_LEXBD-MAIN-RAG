@@ -6,9 +6,10 @@ Step-by-step guide to running the **LEXBD-MAIN-RAG** Bangladesh Labor Law Compli
 
 ## 1. Prerequisites & Environment Setup
 
-1. **Create `.env` from the template** (if not already present):
+1. **Create `.env` and `config/settings.yaml` from the templates** (if not already present — both are gitignored):
    ```powershell
    Copy-Item .env.example .env
+   Copy-Item config\settings.example.yaml config\settings.yaml
    ```
 2. **Edit `.env`** and add your DeepSeek API key:
    ```env

@@ -121,7 +121,8 @@ Evaluated on `data/eval_benchmark/eval_benchmark.json` (48 curated cases across 
 ### 1. Environment Setup
 ```powershell
 Copy-Item .env.example .env
-# Add your DEEPSEEK_API_KEY in .env
+Copy-Item config\settings.example.yaml config\settings.yaml
+# Add your DEEPSEEK_API_KEY in .env (and optionally customize LLM models in config\settings.yaml)
 
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
