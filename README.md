@@ -150,6 +150,8 @@ Open `http://localhost:8501`. For Docker and per-agent LLM switching instruction
 .venv\Scripts\python.exe -m pytest -v
 ```
 
+> **Full Setup & Usage Guide:** See [docs/instraction.md](docs/instraction.md) for complete step-by-step instructions (including Docker, per-agent LLM switching, and post-restart quickstart) and [docs/TECHNICAL_SPEC.md](docs/TECHNICAL_SPEC.md) for the full technical specification.
+
 ---
 
 ## Project Structure
