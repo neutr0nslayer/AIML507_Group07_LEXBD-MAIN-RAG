@@ -1,6 +1,6 @@
-# BD-L-MAIN-RAG — Instructions Guide
+# LEXBD-MAIN-RAG — Instructions Guide
 
-Step-by-step guide to running the **BD-L-MAIN-RAG** Bangladesh Labor Law Compliance Analyzer, switching LLMs, and running evaluations.
+Step-by-step guide to running the **LEXBD-MAIN-RAG** Bangladesh Labor Law Compliance Analyzer, switching LLMs, and running evaluations.
 
 ---
 

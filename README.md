@@ -1,8 +1,8 @@
-# BD-L-MAIN-RAG
+# LEXBD-MAIN-RAG
 
 **Multi-Agent Filtering Retrieval-Augmented Generation (MAIN-RAG) for Bangladesh Labor Law Compliance Analysis**
 
-`BD-L-MAIN-RAG` is an evidence-grounded, multi-agent RAG system that audits company HR policies against **Bangladesh Labor Law** — combining the **Bangladesh Labour Act, 2006 (consolidated up to 2018)**, the **Bangladesh Labour Rules, 2015**, and the **Bangladesh Labour (Amendment) Act, 2026 (Act No. 43 of 2026)**.
+`LEXBD-MAIN-RAG` is an evidence-grounded, multi-agent RAG system that audits company HR policies against **Bangladesh Labor Law** — combining the **Bangladesh Labour Act, 2006 (consolidated up to 2018)**, the **Bangladesh Labour Rules, 2015**, and the **Bangladesh Labour (Amendment) Act, 2026 (Act No. 43 of 2026)**.
 
 Built for **AIML 507** (East-West University).
 
@@ -154,7 +154,7 @@ Open `http://localhost:8501`. For Docker and per-agent LLM switching instruction
 ## Project Structure
 
 ```text
-BD-L-MAIN-RAG/
+LEXBD-MAIN-RAG/
 ├── app/streamlit_app.py          # Interactive Streamlit compliance app
 ├── config/settings.yaml          # Global & per-agent LLM, retrieval, and MAIN-RAG config
 ├── data/
