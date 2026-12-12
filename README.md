@@ -138,7 +138,7 @@ Place the 3 statutory PDFs in `LAW/` and run:
 ```powershell
 .venv\Scripts\streamlit.exe run app\streamlit_app.py
 ```
-Open `http://localhost:8501`. For Docker and per-agent LLM switching instructions, see [instraction.md](instraction.md).
+Open `http://localhost:8501`. For Docker and per-agent LLM switching instructions, see [docs/instraction.md](docs/instraction.md).
 
 ### 4. Run Evaluation & Tests
 ```powershell
@@ -168,8 +168,10 @@ LEXBD-MAIN-RAG/
 │   ├── pipelines/                # E1 baseline, cyclic LangGraph MAIN-RAG, policy PDF processor
 │   └── retrieval/                # BM25, ChromaDB/bge-m3, RRF hybrid retriever, adaptive filter
 ├── tests/                        # Unit tests (ingestion, retrieval, MAIN-RAG, evaluation)
-├── Dockerfile & docker-compose.yml
-└── instraction.md                # Detailed setup & model-switching guide
+├── docs/
+│   ├── instraction.md            # Detailed setup & model-switching guide
+│   └── sample_compliance_questions.md  # 20 ready-to-use employee & employer test cases
+└── Dockerfile & docker-compose.yml
 ```
 
 ---
