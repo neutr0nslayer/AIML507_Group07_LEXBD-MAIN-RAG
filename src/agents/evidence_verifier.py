@@ -120,19 +120,26 @@ def run_evidence_verifier(
         system_prompt=EVIDENCE_VERIFIER_SYSTEM,
         user_prompt=user_prompt,
         json_mode=True,
-        max_tokens=2200,
+        max_tokens=4096,
     )
     try:
         report = json.loads(resp.content)
     except json.JSONDecodeError:
+        # Best-effort recovery if output was truncated mid-JSON
+        raw = resp.content
+        m_status = re.search(r'"compliance_status"\s*:\s*"([^"]+)"', raw)
+        m_sev = re.search(r'"severity"\s*:\s*"([^"]+)"', raw)
+        m_conf = re.search(r'"confidence"\s*:\s*([0-9.]+)', raw)
+        m_sum = re.search(r'"summary"\s*:\s*"((?:[^"\\]|\\.)*)"', raw)
         report = {
-            "compliance_status": "INSUFFICIENT_EVIDENCE",
-            "severity": "N/A",
-            "confidence": 0.0,
-            "summary": resp.content,
+            "compliance_status": m_status.group(1) if m_status else "INSUFFICIENT_EVIDENCE",
+            "severity": m_sev.group(1) if m_sev else "N/A",
+            "confidence": float(m_conf.group(1)) if m_conf else 0.0,
+            "summary": m_sum.group(1).replace('\\"', '"') if m_sum else raw,
             "cited_sections": [],
             "cited_chunk_ids": [],
             "supporting_quotes": [],
+            "limitations": "Verifier response was truncated; partial fields recovered.",
         }
 
     report = verify_citations_programmatically(report, passages)

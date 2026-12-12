@@ -193,6 +193,7 @@ def build_main_rag_graph(
                 "iteration": state.get("iteration_count", 0),
                 "preliminary_status": findings.get("preliminary_status"),
                 "uses_2026_amendment": findings.get("uses_2026_amendment"),
+                "agent_output": findings,
             },
         ]
         out: MainRagState = {
@@ -240,6 +241,7 @@ def build_main_rag_graph(
                 "agrees_with_analyst": critique.get("agrees_with_analyst"),
                 "needs_more_context": critique.get("needs_more_context"),
                 "followup_queries": critique.get("followup_queries", []),
+                "agent_output": critique,
             },
         ]
         return {
@@ -265,6 +267,14 @@ def build_main_rag_graph(
                 "node": "evidence_verifier",
                 "compliance_status": report.get("compliance_status"),
                 "guardrail_passed": (report.get("verification_guardrail") or {}).get("passed"),
+                "agent_output": {
+                    "compliance_status": report.get("compliance_status"),
+                    "severity": report.get("severity"),
+                    "confidence": report.get("confidence"),
+                    "summary": report.get("summary"),
+                    "amendment_2026_impact": report.get("amendment_2026_impact"),
+                    "verification_guardrail": report.get("verification_guardrail"),
+                },
             },
         ]
         return {

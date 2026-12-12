@@ -100,6 +100,20 @@ Evaluated on `data/eval_benchmark/eval_benchmark.json` (48 curated cases across 
 - **Status Accuracy & Macro-F1:** **`77.1%` / `0.572`** (`E2a`) and **`72.9%`** (`E2 [A3: v4-pro]`) vs. **`56.3%` / `0.452`** (`E1`) — up to **+20.8 pp** accuracy gain.
 - **Verbatim Citation Faithfulness:** **`95.4%`** (`E2-NoAmend [A3: v4-pro]`) and **`93.9%`** (`E2 [chat]`) Quote Match Rate verified programmatically against retrieved statutory chunks (unverified in `E1`/`E2a`).
 
+### Evaluation Metrics Explained
+
+| Metric | What It Measures | Why It Matters |
+| :--- | :--- | :--- |
+| **Status Acc** | % of the 48 cases where the predicted compliance status (`COMPLIANT`, `NON_COMPLIANT`, `PARTIALLY_COMPLIANT`, `AMBIGUOUS_POLICY`, `INSUFFICIENT_EVIDENCE`) exactly matches the gold label. | Overall classification accuracy. |
+| **Macro-F1** | Unweighted average F1 score across all 5 compliance status classes. | Ensures balanced performance across both frequent and rare compliance classes. |
+| **Keyword Recall** | % of case-specific `required_keywords` present in the generated compliance summary. | Verifies that explanations include key statutory facts and thresholds (e.g., `120 days`, `48 hours`, `11 days`). |
+| **Section F1** | Harmonic mean of Precision & Recall between cited statutory sections and gold expected sections. | Measures exact citation accuracy without hallucinating irrelevant sections. |
+| **Recall@5** | % of gold statutory sections found within the top 5 retrieved/kept passages. | Evaluates retrieval quality independently of final generation. |
+| **2026 Amend Recall** | % of 2026-affected cases where the pipeline successfully retrieved/cited the Bangladesh Labour (Amendment) Act, 2026. | Tests whether the system catches Bangla-origin 2026 amendments instead of relying on outdated 2006/2015 provisions. |
+| **Quote Match** | % of supporting quotes verified **verbatim** inside retrieved statutory chunks by Agent 4's programmatic guardrail (`—` for `E1`/`E2a`). | Measures anti-hallucination and citation faithfulness. |
+| **Avg Latency** | Mean wall-clock time (seconds) per case from query input to final report. | Captures end-to-end speed trade-offs. |
+| **Total Cost** | Estimated total DeepSeek API cost (USD) across all 48 cases based on prompt, cache-hit, and completion tokens. | Captures cost-efficiency of each pipeline. |
+
 ---
 
 ## Quickstart
