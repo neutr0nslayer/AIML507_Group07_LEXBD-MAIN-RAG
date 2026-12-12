@@ -126,7 +126,7 @@ You **do not** need to re-install packages, re-ingest PDFs, or rebuild ChromaDB/
 ### Option A — Launch the Streamlit App (Local)
 1. Open PowerShell and navigate to the project folder:
    ```powershell
-   cd \BD-L-MAIN-RAG
+   cd \LEXBD-MAIN-RAG
    ```
 2. Start the app:
    ```powershell
