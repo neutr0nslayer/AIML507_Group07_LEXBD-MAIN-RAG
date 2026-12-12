@@ -126,7 +126,7 @@ You **do not** need to re-install packages, re-ingest PDFs, or rebuild ChromaDB/
 ### Option A — Launch the Streamlit App (Local)
 1. Open PowerShell and navigate to the project folder:
    ```powershell
-   cd d:\project\aiml507\BD-L-MAIN-RAG
+   cd \BD-L-MAIN-RAG
    ```
 2. Start the app:
    ```powershell
@@ -139,7 +139,7 @@ You **do not** need to re-install packages, re-ingest PDFs, or rebuild ChromaDB/
 1. Start **Docker Desktop** and wait until it is ready.
 2. In PowerShell:
    ```powershell
-   cd d:\project\aiml507\BD-L-MAIN-RAG
+   cd \BD-L-MAIN-RAG
    docker compose up
    ```
    *(Use `docker compose up --build` only if you changed code or dependencies.)*
@@ -149,7 +149,7 @@ You **do not** need to re-install packages, re-ingest PDFs, or rebuild ChromaDB/
 1. *(Optional)* Update `llm.model` or `llm.agent_models` in `config/settings.yaml` (e.g., `critical_reviewer: "deepseek-v4-pro"`).
 2. Run only the pipeline(s) you want:
    ```powershell
-   cd d:\project\aiml507\BD-L-MAIN-RAG
+   cd \BD-L-MAIN-RAG
    .venv\Scripts\python.exe -m src.evaluation.run_experiments --pipelines E2
    ```
 3. New results are saved in a fresh timestamped folder under `storage/runs/eval_<timestamp>/` without overwriting previous runs.
