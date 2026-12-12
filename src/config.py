@@ -43,6 +43,12 @@ class LLMConfig(BaseModel):
     max_tokens: int = 4096
     timeout_seconds: int = 120
     max_retries: int = 3
+    agent_models: dict[str, str | None] = Field(default_factory=dict)
+
+    def model_for(self, role: str) -> str:
+        """Return the model configured for a specific agent/component, falling back to `model`."""
+        override = self.agent_models.get(role)
+        return override.strip() if isinstance(override, str) and override.strip() else self.model
 
 
 class EmbeddingsConfig(BaseModel):

@@ -77,7 +77,7 @@ def build_main_rag_graph(
         plan, m = run_query_planner(
             question=state["question"],
             policy_text=state["policy_text"],
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("query_planner")),
             reviewer_followup=followup if state.get("iteration_count", 0) > 0 else None,
         )
         events = [
@@ -150,7 +150,7 @@ def build_main_rag_graph(
             passages=raw,
             question=state["question"],
             policy_text=state["policy_text"],
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("adaptive_filter")),
             settings=settings,
             alpha=state.get("alpha"),
         )
@@ -184,7 +184,7 @@ def build_main_rag_graph(
             question=state["question"],
             policy_text=state["policy_text"],
             passages=passages,
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("compliance_analyst")),
         )
         events = [
             *(state.get("trace_events") or []),
@@ -193,6 +193,7 @@ def build_main_rag_graph(
                 "iteration": state.get("iteration_count", 0),
                 "preliminary_status": findings.get("preliminary_status"),
                 "uses_2026_amendment": findings.get("uses_2026_amendment"),
+                "agent_output": findings,
             },
         ]
         out: MainRagState = {
@@ -229,7 +230,7 @@ def build_main_rag_graph(
             policy_text=state["policy_text"],
             passages=passages,
             candidate_findings=state.get("candidate_findings") or {},
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("critical_reviewer")),
         )
         next_iter = state.get("iteration_count", 0) + 1
         events = [
@@ -240,6 +241,7 @@ def build_main_rag_graph(
                 "agrees_with_analyst": critique.get("agrees_with_analyst"),
                 "needs_more_context": critique.get("needs_more_context"),
                 "followup_queries": critique.get("followup_queries", []),
+                "agent_output": critique,
             },
         ]
         return {
@@ -257,7 +259,7 @@ def build_main_rag_graph(
             passages=passages,
             candidate_findings=state.get("candidate_findings") or {},
             review_critique=state.get("review_critique") or {},
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("evidence_verifier")),
         )
         events = [
             *(state.get("trace_events") or []),
@@ -265,6 +267,14 @@ def build_main_rag_graph(
                 "node": "evidence_verifier",
                 "compliance_status": report.get("compliance_status"),
                 "guardrail_passed": (report.get("verification_guardrail") or {}).get("passed"),
+                "agent_output": {
+                    "compliance_status": report.get("compliance_status"),
+                    "severity": report.get("severity"),
+                    "confidence": report.get("confidence"),
+                    "summary": report.get("summary"),
+                    "amendment_2026_impact": report.get("amendment_2026_impact"),
+                    "verification_guardrail": report.get("verification_guardrail"),
+                },
             },
         ]
         return {

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -35,10 +37,17 @@ STATUS_STYLES: dict[str, tuple[str, str]] = {
     "INSUFFICIENT_EVIDENCE": ("#475569", "#f1f5f9"),
 }
 
+DOC_DISPLAY_NAMES: dict[str, str] = {
+    "ALL": "All Laws",
+    "BLA_2006_UPTO_2018": "Bangladesh Labour Act, 2006 (up to 2018)",
+    "BLR_2015": "Bangladesh Labour Rules, 2015",
+    "BLA_AMEND_2026": "Bangladesh Labour (Amendment) Act, 2026",
+}
+
 PRESET_CASES: dict[str, dict[str, str]] = {
     "Custom Input": {"question": "", "policy": ""},
-    "Maternity Leave (16 wks vs 2026 Act 120 days)": {
-        "question": "Does our 16-week maternity leave policy comply with current Bangladesh labor law including the 2026 Amendment Act?",
+    "Maternity Leave (16 wks vs 2026 Amendment Act 120 days)": {
+        "question": "Does our 16-week maternity leave policy comply with current Bangladesh labor law including the Bangladesh Labour (Amendment) Act, 2026?",
         "policy": (
             "Section 4.2 Maternity Leave: Female employees who have completed at least 6 months of continuous "
             "service are entitled to 16 weeks (112 days) of paid maternity leave — 8 weeks before and 8 weeks "
@@ -46,7 +55,7 @@ PRESET_CASES: dict[str, dict[str, str]] = {
         ),
     },
     "Overtime Hours & Wage Rate": {
-        "question": "Is our overtime cap of 12 hours per week paid at 1.5x basic wage compliant with BLA 2006?",
+        "question": "Is our overtime cap of 12 hours per week paid at 1.5x basic wage compliant with the Bangladesh Labour Act, 2006?",
         "policy": (
             "Section 3.4 Overtime Policy: Workers may be required to work up to 12 hours of overtime per week "
             "during peak production. Overtime is compensated at 1.5 times the employee's basic hourly wage."
@@ -79,6 +88,151 @@ def load_resources() -> tuple[Settings, HybridRetriever, dict[str, LegalChunk]]:
 
 def _get_llm(settings: Settings) -> DeepSeekClient:
     return DeepSeekClient(settings)
+
+
+_CHUNK_ID_RE = re.compile(r"\b(?:BLA_2006|BLR_2015|ACT_2026)_[A-Za-z0-9_]+\b")
+
+
+def _format_chunk_label(cid: str, chunks_by_id: dict[str, LegalChunk]) -> str:
+    """Format a chunk as: Full Law Name — Section/Rule X, Clause Y: Title · Ref: CHUNK_ID."""
+    ch = chunks_by_id.get(cid)
+    if not ch:
+        return cid
+    unit = "Rule" if ch.chunk_type == "rule" else "Section"
+    base_unit = f"{unit} {ch.section_number}"
+    sub = (ch.subsection or "").strip()
+    clause_part = f", {sub}" if sub else ""
+    raw_title = (ch.section_title or "").strip()
+    title = (
+        f": {raw_title}"
+        if raw_title and raw_title.lower() != base_unit.lower()
+        else ""
+    )
+    return f"{ch.act_name} — {base_unit}{clause_part}{title} · Ref: {cid}"
+
+
+_ABBREV_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bBLA_2006_UPTO_2018\b"), "Bangladesh Labour Act, 2006 (up to 2018)"),
+    (re.compile(r"\bBLR_2015\b"), "Bangladesh Labour Rules, 2015"),
+    (re.compile(r"\bBLA_AMEND_2026\b"), "Bangladesh Labour (Amendment) Act, 2026"),
+    (re.compile(r"\bBLA\s+2006\b"), "Bangladesh Labour Act, 2006"),
+    (re.compile(r"\bBLR\s+2015\b"), "Bangladesh Labour Rules, 2015"),
+    (re.compile(r"\bAct\s+2026\b"), "Bangladesh Labour (Amendment) Act, 2026"),
+    (re.compile(r"\bBLA\s+Sec\."), "Bangladesh Labour Act, 2006 Sec."),
+]
+
+
+def _humanize_text(text: str, chunks_by_id: dict[str, LegalChunk]) -> str:
+    """Replace any raw internal chunk IDs and law abbreviations with actual full law names."""
+    if not text:
+        return text
+    out = _CHUNK_ID_RE.sub(lambda m: _format_chunk_label(m.group(0), chunks_by_id), text)
+    for pattern, full_name in _ABBREV_REPLACEMENTS:
+        out = pattern.sub(full_name, out)
+    return out
+
+
+_SEC_NUM_RE = re.compile(r"(?:Section|Rule|Sec\.)\s*(\d+[A-Za-z]?)", re.IGNORECASE)
+
+_CITE_TOOLTIP_CSS = """
+<style>
+.cite-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px 0; }
+.cite-pill {
+    position: relative;
+    display: inline-block;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: help;
+}
+.cite-pill:hover { background: #e2e8f0; border-color: #64748b; }
+.cite-pill .cite-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    z-index: 9999;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 460px;
+    max-width: 85vw;
+    max-height: 320px;
+    overflow-y: auto;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    font-weight: 400;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    transition: opacity 0.15s ease;
+    pointer-events: auto;
+}
+.cite-pill:hover .cite-tooltip { visibility: visible; opacity: 1; }
+.cite-tooltip-src { color: #93c5fd; font-weight: 600; font-size: 0.78rem; margin-top: 6px; }
+.cite-tooltip-src:first-child { margin-top: 0; }
+.cite-tooltip-q { margin: 3px 0 8px 0; padding-left: 8px; border-left: 2px solid #60a5fa; color: #e2e8f0; }
+</style>
+"""
+
+
+def _match_quotes_for_citation(
+    citation_text: str,
+    quotes: list[Any],
+    chunks_by_id: dict[str, LegalChunk],
+) -> list[tuple[str, str]]:
+    """Find supporting quotes belonging to any section/rule referenced in `citation_text`."""
+    nums = {m.upper() for m in _SEC_NUM_RE.findall(citation_text)}
+    matched: list[tuple[str, str]] = []
+    if not nums:
+        return matched
+    for q in quotes:
+        if not isinstance(q, dict):
+            continue
+        cid = str(q.get("chunk_id", ""))
+        ch = chunks_by_id.get(cid)
+        if ch and ch.section_number.upper() in nums:
+            matched.append(
+                (
+                    _format_chunk_label(cid, chunks_by_id),
+                    _humanize_text(str(q.get("quote", "")).strip(), chunks_by_id),
+                )
+            )
+    return matched
+
+
+def _render_cited_sections_with_hover(
+    cited: list[Any],
+    quotes: list[Any],
+    chunks_by_id: dict[str, LegalChunk],
+) -> None:
+    st.markdown(_CITE_TOOLTIP_CSS, unsafe_allow_html=True)
+    pills_html: list[str] = ['<div class="cite-wrap">']
+    for s in cited:
+        label = _humanize_text(str(s), chunks_by_id)
+        matched = _match_quotes_for_citation(label, quotes, chunks_by_id)
+        if matched:
+            body_parts = []
+            for src, q_text in matched:
+                body_parts.append(
+                    f'<div class="cite-tooltip-src">{html.escape(src)}</div>'
+                    f'<div class="cite-tooltip-q">&ldquo;{html.escape(q_text)}&rdquo;</div>'
+                )
+            tooltip_inner = "".join(body_parts)
+        else:
+            tooltip_inner = '<div class="cite-tooltip-src">No direct supporting quote linked to this section.</div>'
+        pills_html.append(
+            f'<span class="cite-pill">{html.escape(label)}'
+            f'<span class="cite-tooltip">{tooltip_inner}</span></span>'
+        )
+    pills_html.append("</div>")
+    st.markdown("**Cited Sections** *(hover any section to preview its supporting quotes)*:", unsafe_allow_html=False)
+    st.markdown("".join(pills_html), unsafe_allow_html=True)
 
 
 def _status_badge_html(status: str) -> str:
@@ -123,7 +277,15 @@ def _format_report_markdown(
     lines.append("")
     lines.append("## Supporting Quotes")
     for q in res.get("supporting_quotes", []):
-        lines.append(f"> {q}")
+        if isinstance(q, dict):
+            q_text = q.get("quote", "")
+            q_cid = q.get("chunk_id", "")
+            lines.append(f"> \"{q_text}\"")
+            if q_cid:
+                lines.append(f"> — *{q_cid}*")
+            lines.append("")
+        else:
+            lines.append(f"> {q}")
     lines.extend(
         [
             "",
@@ -181,35 +343,32 @@ def _render_single_result(
             )
 
     st.markdown("#### Compliance Assessment")
-    st.write(res.get("summary", "No summary returned."))
+    st.write(_humanize_text(str(res.get("summary", "No summary returned.")), chunks_by_id))
 
     # 2026 Amendment Impact Callout
     amend_impact = res.get("amendment_2026_impact")
     if amend_impact:
-        st.info(f"**2026 Amendment Act Impact:** {amend_impact}")
+        st.info(f"**2026 Amendment Act Impact:** {_humanize_text(str(amend_impact), chunks_by_id)}")
 
     remediation = res.get("remediation") or res.get("recommendations")
     if remediation:
         st.markdown("#### Recommended Remediation")
         if isinstance(remediation, list):
             for item in remediation:
-                st.markdown(f"- {item}")
+                st.markdown(f"- {_humanize_text(str(item), chunks_by_id)}")
         else:
-            st.write(remediation)
+            st.write(_humanize_text(str(remediation), chunks_by_id))
 
     limitations = res.get("limitations")
     if limitations:
-        st.caption(f"Limitations / Caveats: {limitations}")
+        st.caption(f"Limitations / Caveats: {_humanize_text(str(limitations), chunks_by_id)}")
 
     # Evidence & Citation Cards
     st.markdown("#### Evidence & Statutory Citations")
     cited = res.get("cited_sections") or []
     quotes = res.get("supporting_quotes") or []
     if cited:
-        st.markdown("**Cited Sections:** " + " · ".join(f"`{s}`" for s in cited))
-    if quotes:
-        for q in quotes:
-            st.markdown(f"> {q}")
+        _render_cited_sections_with_hover(cited, quotes, chunks_by_id)
 
     chunk_ids = output.get("kept_chunks") or output.get("retrieved_chunks") or []
     if chunk_ids:
@@ -230,7 +389,7 @@ def _render_single_result(
                 st.markdown(header + (" " + " ".join(badges) if badges else ""))
                 st.write(ch.text_en or "(No English text)")
                 if show_bangla and ch.text_bn:
-                    with st.expander(f"Authoritative Bangla Text ({ch.chunk_id}) — BLA Sec. 354", expanded=False):
+                    with st.expander(f"Authoritative Bangla Text — {_format_chunk_label(ch.chunk_id, chunks_by_id)} (Bangladesh Labour Act, 2006 Sec. 354)", expanded=False):
                         st.write(ch.text_bn)
                 st.divider()
 
@@ -244,12 +403,22 @@ def _render_single_result(
                 st.json(filter_stats)
             dropped = output.get("dropped_chunks") or []
             if dropped:
-                st.caption(f"Dropped chunks ({len(dropped)}): {', '.join(dropped)}")
+                readable_dropped = [_format_chunk_label(cid, chunks_by_id) for cid in dropped]
+                st.caption(f"Dropped passages ({len(dropped)}): " + " | ".join(readable_dropped))
             if trace:
                 st.markdown("**LangGraph Execution Timeline:**")
                 for i, ev in enumerate(trace, start=1):
-                    st.markdown(f"**{i}. `{ev.get('node', 'step')}`**")
-                    st.json(ev)
+                    ev_display = dict(ev)
+                    agent_out = ev_display.pop("agent_output", None)
+                    if "chunk_ids" in ev_display and isinstance(ev_display["chunk_ids"], list):
+                        ev_display["passages"] = [
+                            _format_chunk_label(cid, chunks_by_id) for cid in ev_display.pop("chunk_ids")
+                        ]
+                    st.markdown(f"**{i}. `{ev_display.get('node', 'step')}`**")
+                    st.json(ev_display, expanded=1)
+                    if agent_out is not None:
+                        st.caption(f"Full `{ev_display.get('node', 'agent')}` output:")
+                        st.json(agent_out, expanded=2)
 
     # Export buttons
     dl1, dl2 = st.columns(2)
@@ -342,14 +511,18 @@ def main() -> None:
             help="Higher α keeps more passages (τ_q = μ_q - α·σ_q); lower α filters more strictly.",
         )
         show_bangla = st.checkbox(
-            "Show Authoritative Bangla Excerpts (Act 2026)",
+            "Show Authoritative Bangla Excerpts (Bangladesh Labour (Amendment) Act, 2026)",
             value=True,
-            help="Per BLA Sec. 354, the Bangla text prevails in case of conflict.",
+            help="Per Bangladesh Labour Act, 2006 Section 354, the Bangla text prevails in case of conflict.",
         )
 
         st.divider()
         st.subheader("System Configuration")
-        st.markdown(f"- **LLM:** `{settings.llm.model}`")
+        st.markdown(f"- **Default LLM:** `{settings.llm.model}`")
+        overrides = {k: v for k, v in settings.llm.agent_models.items() if v}
+        if overrides:
+            for role, mdl in overrides.items():
+                st.markdown(f"  - `{role}`: `{mdl}`")
         st.markdown(f"- **Embeddings:** `{settings.embeddings.model_name}`")
         st.markdown(f"- **Indexed Chunks:** `{len(chunks_by_id)}`")
         st.markdown(f"- **Max Reviewer Loops:** `{settings.main_rag.max_iterations}`")
@@ -370,16 +543,21 @@ def main() -> None:
             placeholder="e.g., Does our maternity leave policy comply with the 2026 Amendment Act?",
         )
         policy_text = st.text_area(
-            "Company HR Policy Clause",
+            "Company HR Policy Clause (optional — leave blank for general Bangladesh labor law Q&A)",
             value=preset["policy"],
             height=140,
-            placeholder="Paste the company HR policy clause here...",
+            placeholder="Optional: paste a company HR policy clause to audit, or leave blank to ask a general labor law question...",
         )
 
         if st.button("Run Compliance Analysis", type="primary", use_container_width=True):
-            if not question.strip() or not policy_text.strip():
-                st.error("Please enter both a compliance question and a company policy clause.")
+            if not question.strip():
+                st.error("Please enter a compliance or labor law question.")
             else:
+                effective_policy = (
+                    policy_text.strip()
+                    if policy_text.strip()
+                    else "(No specific company policy clause provided — answer as a general Bangladesh labor law question grounded in the Bangladesh Labour Act, 2006, Bangladesh Labour Rules, 2015, and Bangladesh Labour (Amendment) Act, 2026.)"
+                )
                 try:
                     llm = _get_llm(settings)
                 except Exception as exc:
@@ -390,16 +568,16 @@ def main() -> None:
                     col_l, col_r = st.columns(2)
                     with col_l:
                         with st.spinner("Running E1 (Baseline RAG)..."):
-                            out_e1 = _run_pipeline("E1", question, policy_text, retriever, llm, settings, alpha)
-                        _render_single_result(out_e1, chunks_by_id, show_bangla, question, policy_text, "cmp_e1")
+                            out_e1 = _run_pipeline("E1", question, effective_policy, retriever, llm, settings, alpha)
+                        _render_single_result(out_e1, chunks_by_id, show_bangla, question, effective_policy, "cmp_e1")
                     with col_r:
                         with st.spinner("Running E2 (Full MAIN-RAG)..."):
-                            out_e2 = _run_pipeline("E2", question, policy_text, retriever, llm, settings, alpha)
-                        _render_single_result(out_e2, chunks_by_id, show_bangla, question, policy_text, "cmp_e2")
+                            out_e2 = _run_pipeline("E2", question, effective_policy, retriever, llm, settings, alpha)
+                        _render_single_result(out_e2, chunks_by_id, show_bangla, question, effective_policy, "cmp_e2")
                 else:
                     with st.spinner(f"Running {pipeline_mode} compliance analysis..."):
-                        out = _run_pipeline(pipeline_mode, question, policy_text, retriever, llm, settings, alpha)
-                    _render_single_result(out, chunks_by_id, show_bangla, question, policy_text, "single")
+                        out = _run_pipeline(pipeline_mode, question, effective_policy, retriever, llm, settings, alpha)
+                    _render_single_result(out, chunks_by_id, show_bangla, question, effective_policy, "single")
 
     # ── Tab 2: Full HR Policy PDF Audit ──
     with tab_audit:
@@ -452,7 +630,7 @@ def main() -> None:
                 audit_results: list[dict[str, Any]] = []
                 for idx, label in enumerate(selected_labels):
                     cl = clause_options[label]
-                    q = f"Assess whether this {cl.domain} policy clause complies with Bangladesh labor law (BLA 2006, BLR 2015, and Amendment Act 2026)."
+                    q = f"Assess whether this {cl.domain} policy clause complies with Bangladesh labor law (Bangladesh Labour Act, 2006, Bangladesh Labour Rules, 2015, and Bangladesh Labour (Amendment) Act, 2026)."
                     out = _run_pipeline(pipeline_mode, q, cl.text, retriever, llm, settings, alpha)
                     audit_results.append({"clause": cl.model_dump(), "output": out})
                     progress.progress((idx + 1) / len(selected_labels))
@@ -484,15 +662,19 @@ def main() -> None:
 
     # ── Tab 3: Statutory Lookup ──
     with tab_lookup:
-        st.markdown("Search directly across **BLA 2006 (upto 2018)**, **BLR 2015**, and **Amendment Act 2026**.")
-        lc1, lc2, lc3 = st.columns([3, 1, 1])
+        st.markdown(
+            "Search directly across the **Bangladesh Labour Act, 2006 (up to 2018)**, "
+            "**Bangladesh Labour Rules, 2015**, and **Bangladesh Labour (Amendment) Act, 2026**."
+        )
+        lc1, lc2, lc3 = st.columns([3, 2, 1])
         lookup_query = lc1.text_input(
             "Statutory Search Query",
             placeholder="e.g., maternity leave 120 days, overtime 48 hours, trade union 20 workers...",
         )
         doc_filter = lc2.selectbox(
-            "Filter by Document",
-            options=["ALL", "BLA_2006_UPTO_2018", "BLR_2015", "BLA_AMEND_2026"],
+            "Filter by Law",
+            options=list(DOC_DISPLAY_NAMES.keys()),
+            format_func=lambda k: DOC_DISPLAY_NAMES[k],
         )
         link_2026 = lc3.checkbox("Auto-Link 2026 Amendments", value=True)
 
@@ -515,7 +697,7 @@ def main() -> None:
                 )
                 st.write(ch.text_en or "(No English text)")
                 if show_bangla and ch.text_bn:
-                    with st.expander(f"Authoritative Bangla Text ({ch.chunk_id})"):
+                    with st.expander(f"Authoritative Bangla Text — {_format_chunk_label(ch.chunk_id, chunks_by_id)}"):
                         st.write(ch.text_bn)
                 st.divider()
 
