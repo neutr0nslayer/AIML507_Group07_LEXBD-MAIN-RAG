@@ -6,6 +6,8 @@ project_plan.md
 .env
 .env.*
 !.env.example
+config/settings.yaml
+!config/settings.example.yaml
 
 # Python environments & caches
 .venv/
@@ -35,41 +37,7 @@ storage/uploads/*
 !storage/uploads/.gitkeep
 storage/runs/*
 !storage/runs/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-
-# Secrets & local env
-.env
-.env.*
-!.env.example
-
-# Python environments & caches
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.egg-info/
-dist/
-build/
-
-# IDE & OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Generated runtime data & indexes (keep directory placeholders)
-storage/chroma_db/*
-!storage/chroma_db/.gitkeep
-storage/bm25_index/*
-!storage/bm25_index/.gitkeep
-storage/uploads/*
-!storage/uploads/.gitkeep
-storage/runs/*
-!storage/runs/.gitkeep
+!storage/runs/eval_20261212_155735/
+!storage/runs/eval_20261212_155735/**
 data/processed/*
 !data/processed/.gitkeep

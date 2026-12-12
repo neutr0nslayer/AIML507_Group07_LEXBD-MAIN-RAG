@@ -41,12 +41,12 @@ def _build_run_metadata(
             "temperature": settings.llm.temperature,
             "max_tokens": settings.llm.max_tokens,
             "agents": {
-                "baseline_e1": default_llm,
-                "agent_1_query_planner": default_llm,
-                "adaptive_filter_judge": default_llm,
-                "agent_2_compliance_analyst": default_llm,
-                "agent_3_critical_reviewer": default_llm,
-                "agent_4_evidence_verifier": default_llm,
+                "baseline_e1": settings.llm.model_for("baseline_e1"),
+                "agent_1_query_planner": settings.llm.model_for("query_planner"),
+                "adaptive_filter_judge": settings.llm.model_for("adaptive_filter"),
+                "agent_2_compliance_analyst": settings.llm.model_for("compliance_analyst"),
+                "agent_3_critical_reviewer": settings.llm.model_for("critical_reviewer"),
+                "agent_4_evidence_verifier": settings.llm.model_for("evidence_verifier"),
             },
         },
         "retrieval": {
@@ -156,12 +156,55 @@ def run_benchmark(
 
     summary_rows: list[dict[str, Any]] = []
 
-    for pipe in pipelines:
-        logger.info("Running pipeline %s on %d cases...", pipe, len(cases))
+    # Quiet noisy HTTP client logs so tqdm progress bars stay clean
+    for noisy in ("httpx", "httpx2", "httpcore", "openai", "urllib3"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
+    def _pipeline_model_label(pipe_name: str) -> str:
+        if pipe_name == "E1":
+            return settings.llm.model_for("baseline_e1")
+        default_m = settings.llm.model
+        short_names = {
+            "query_planner": "A1",
+            "adaptive_filter": "AF",
+            "compliance_analyst": "A2",
+            "critical_reviewer": "A3",
+            "evidence_verifier": "A4",
+        }
+        overrides = [
+            f"{tag}:{settings.llm.model_for(role)}"
+            for role, tag in short_names.items()
+            if settings.llm.model_for(role) != default_m
+        ]
+        return f"{default_m} ({', '.join(overrides)})" if overrides else default_m
+
+    tqdm.write(
+        f"\n[BD-L-MAIN-RAG Eval] Run: eval_{run_stamp} | Cases: {len(cases)} | "
+        f"Pipelines: {', '.join(pipelines)} | Default LLM: {settings.llm.model}"
+    )
+
+    outer_bar = tqdm(pipelines, desc="Overall", unit="pipe", position=0)
+    for pipe in outer_bar:
+        model_label = _pipeline_model_label(pipe)
+        outer_bar.set_postfix_str(f"{pipe} [{model_label}]")
         case_records: list[dict[str, Any]] = []
         raw_outputs: list[dict[str, Any]] = []
+        running_correct = 0
+        running_cost = 0.0
 
-        for case in tqdm(cases, desc=f"Eval {pipe}"):
+        inner_bar = tqdm(
+            cases,
+            desc=f"{pipe} [{model_label}]",
+            unit="case",
+            position=1,
+            leave=False,
+        )
+        for idx, case in enumerate(inner_bar, start=1):
+            inner_bar.set_postfix(
+                case=case["case_id"],
+                acc=f"{running_correct / idx:.0%}" if idx > 1 else "—",
+                cost=f"${running_cost:.4f}",
+            )
             if pipe == "E1":
                 out = run_baseline_e1(
                     question=case["question"],
@@ -182,6 +225,14 @@ def run_benchmark(
             rec = evaluate_case_record(case, out)
             case_records.append(rec)
             raw_outputs.append({"case_id": case["case_id"], "metrics": rec, "output": out})
+            running_correct += int(bool(rec.get("status_match")))
+            running_cost += float(rec.get("cost_usd", 0.0))
+            inner_bar.set_postfix(
+                case=case["case_id"],
+                acc=f"{running_correct / idx:.0%}",
+                cost=f"${running_cost:.4f}",
+            )
+        inner_bar.close()
 
         with (run_out_dir / f"{pipe}_details.jsonl").open("w", encoding="utf-8") as f:
             for item in raw_outputs:

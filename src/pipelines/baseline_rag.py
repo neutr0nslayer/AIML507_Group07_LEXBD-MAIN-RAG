@@ -59,7 +59,7 @@ def run_baseline_e1(
         f"COMPANY POLICY CLAUSE:\n{policy_text}\n\n"
         f"RETRIEVED LEGAL PASSAGES:\n{_format_passages(passages)}"
     )
-    resp = llm.chat(
+    resp = llm.with_model(settings.llm.model_for("baseline_e1")).chat(
         system_prompt=_BASELINE_SYSTEM_PROMPT,
         user_prompt=user_prompt,
         json_mode=True,

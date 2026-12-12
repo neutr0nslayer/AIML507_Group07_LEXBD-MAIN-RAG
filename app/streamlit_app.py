@@ -349,7 +349,11 @@ def main() -> None:
 
         st.divider()
         st.subheader("System Configuration")
-        st.markdown(f"- **LLM:** `{settings.llm.model}`")
+        st.markdown(f"- **Default LLM:** `{settings.llm.model}`")
+        overrides = {k: v for k, v in settings.llm.agent_models.items() if v}
+        if overrides:
+            for role, mdl in overrides.items():
+                st.markdown(f"  - `{role}`: `{mdl}`")
         st.markdown(f"- **Embeddings:** `{settings.embeddings.model_name}`")
         st.markdown(f"- **Indexed Chunks:** `{len(chunks_by_id)}`")
         st.markdown(f"- **Max Reviewer Loops:** `{settings.main_rag.max_iterations}`")

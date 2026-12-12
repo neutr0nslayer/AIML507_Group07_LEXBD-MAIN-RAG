@@ -77,7 +77,7 @@ def build_main_rag_graph(
         plan, m = run_query_planner(
             question=state["question"],
             policy_text=state["policy_text"],
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("query_planner")),
             reviewer_followup=followup if state.get("iteration_count", 0) > 0 else None,
         )
         events = [
@@ -150,7 +150,7 @@ def build_main_rag_graph(
             passages=raw,
             question=state["question"],
             policy_text=state["policy_text"],
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("adaptive_filter")),
             settings=settings,
             alpha=state.get("alpha"),
         )
@@ -184,7 +184,7 @@ def build_main_rag_graph(
             question=state["question"],
             policy_text=state["policy_text"],
             passages=passages,
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("compliance_analyst")),
         )
         events = [
             *(state.get("trace_events") or []),
@@ -229,7 +229,7 @@ def build_main_rag_graph(
             policy_text=state["policy_text"],
             passages=passages,
             candidate_findings=state.get("candidate_findings") or {},
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("critical_reviewer")),
         )
         next_iter = state.get("iteration_count", 0) + 1
         events = [
@@ -257,7 +257,7 @@ def build_main_rag_graph(
             passages=passages,
             candidate_findings=state.get("candidate_findings") or {},
             review_critique=state.get("review_critique") or {},
-            llm=llm,
+            llm=llm.with_model(settings.llm.model_for("evidence_verifier")),
         )
         events = [
             *(state.get("trace_events") or []),

@@ -123,6 +123,7 @@ class DenseRetriever:
         q_emb = self.model.encode(
             [query],
             normalize_embeddings=self.settings.embeddings.normalize_embeddings,
+            show_progress_bar=False,
         )[0].tolist()
 
         res = self.collection.query(

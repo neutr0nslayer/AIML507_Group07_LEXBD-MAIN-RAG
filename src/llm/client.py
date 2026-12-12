@@ -10,10 +10,13 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 from src.config import Settings
 
-# Approximate DeepSeek-V3 / deepseek-chat pricing (USD per 1M tokens)
-_PRICE_INPUT_PER_M = 0.27
-_PRICE_CACHE_HIT_PER_M = 0.07
-_PRICE_OUTPUT_PER_M = 1.10
+# Approximate DeepSeek pricing (USD per 1M tokens): (input_miss, cache_hit, output)
+_MODEL_PRICING_PER_M: dict[str, tuple[float, float, float]] = {
+    "deepseek-chat": (0.27, 0.07, 1.10),
+    "deepseek-flash": (0.30, 0.006, 1.20),
+    "deepseek-v4-pro": (1.32, 0.044, 3.96),
+}
+_DEFAULT_PRICING = (0.27, 0.07, 1.10)
 
 
 @dataclass
@@ -23,6 +26,7 @@ class LLMCallMetrics:
     cached_tokens: int = 0
     latency_seconds: float = 0.0
     estimated_cost_usd: float = 0.0
+    model: str = ""
 
 
 @dataclass
@@ -35,14 +39,31 @@ class LLMResponse:
 class DeepSeekClient:
     """OpenAI-compatible DeepSeek client with cost, latency, and logprobs tracking."""
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        model_override: str | None = None,
+        _client: OpenAI | None = None,
+    ) -> None:
         self.settings = settings
-        if not settings.deepseek_api_key:
-            raise ValueError("DEEPSEEK_API_KEY is not set in environment or .env")
-        self.client = OpenAI(
-            api_key=settings.deepseek_api_key,
-            base_url=settings.deepseek_base_url,
-            timeout=settings.llm.timeout_seconds,
+        self.model_override = model_override
+        if _client is not None:
+            self.client = _client
+        else:
+            if not settings.deepseek_api_key:
+                raise ValueError("DEEPSEEK_API_KEY is not set in environment or .env")
+            self.client = OpenAI(
+                api_key=settings.deepseek_api_key,
+                base_url=settings.deepseek_base_url,
+                timeout=settings.llm.timeout_seconds,
+            )
+
+    def with_model(self, model_name: str) -> "DeepSeekClient":
+        """Return a lightweight view of this client bound to a specific model name."""
+        return DeepSeekClient(
+            settings=self.settings,
+            model_override=model_name,
+            _client=self.client,
         )
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=15))
@@ -55,10 +76,12 @@ class DeepSeekClient:
         json_mode: bool = False,
         logprobs: bool = False,
         top_logprobs: int | None = None,
+        model: str | None = None,
     ) -> LLMResponse:
         t0 = time.perf_counter()
+        active_model = model or self.model_override or self.settings.llm.model
         kwargs: dict[str, Any] = {
-            "model": self.settings.llm.model,
+            "model": active_model,
             "temperature": self.settings.llm.temperature if temperature is None else temperature,
             "max_tokens": self.settings.llm.max_tokens if max_tokens is None else max_tokens,
             "messages": [
@@ -81,10 +104,11 @@ class DeepSeekClient:
         comp_toks = getattr(usage, "completion_tokens", 0) or 0
         cached_toks = getattr(usage, "prompt_cache_hit_tokens", 0) or 0
         uncached_toks = max(0, prompt_toks - cached_toks)
+        p_in, p_cache, p_out = _MODEL_PRICING_PER_M.get(active_model, _DEFAULT_PRICING)
         cost = (
-            (uncached_toks / 1_000_000) * _PRICE_INPUT_PER_M
-            + (cached_toks / 1_000_000) * _PRICE_CACHE_HIT_PER_M
-            + (comp_toks / 1_000_000) * _PRICE_OUTPUT_PER_M
+            (uncached_toks / 1_000_000) * p_in
+            + (cached_toks / 1_000_000) * p_cache
+            + (comp_toks / 1_000_000) * p_out
         )
 
         choice = resp.choices[0]
@@ -110,6 +134,7 @@ class DeepSeekClient:
                 cached_tokens=cached_toks,
                 latency_seconds=round(latency, 3),
                 estimated_cost_usd=round(cost, 6),
+                model=active_model,
             ),
             logprobs=parsed_logprobs,
         )

@@ -66,20 +66,27 @@ Step-by-step guide to running the **BD-L-MAIN-RAG** Bangladesh Labor Law Complia
 
 ---
 
-## 4. Changing the LLM Model (e.g., `deepseek-chat` → `deepseek-flash` or `deepseek-v4-pro`)
+## 4. Changing the LLM Model (Global or Per-Agent)
 
 1. Open `config/settings.yaml`.
-2. Update the `llm.model` field:
+2. Update `llm.model` (default for all agents) and/or override any individual agent under `llm.agent_models` (`null` inherits `llm.model`):
    ```yaml
    llm:
-     model: "deepseek-v4-pro"   # Options: "deepseek-chat", "deepseek-flash", "deepseek-v4-pro"
+     model: "deepseek-chat"                            # Global default
      temperature: 0.0
      max_tokens: 4096
      timeout_seconds: 120
      max_retries: 3
+     agent_models:
+       baseline_e1: null
+       query_planner: null                            # Agent 1
+       adaptive_filter: null                          # MAIN-RAG Filter Judge
+       compliance_analyst: null                       # Agent 2
+       critical_reviewer: "deepseek-v4-pro"           # Agent 3 override example
+       evidence_verifier: null                        # Agent 4
    ```
 3. **Restart the Streamlit app** (`Ctrl+C`, then re-run `.venv\Scripts\streamlit.exe run app\streamlit_app.py`).
-4. Verify the active model under **System Configuration → LLM** in the left sidebar.
+4. Verify the active models under **System Configuration** in the left sidebar (and in `summary.md` / `run_metadata.json` for benchmark runs).
 
 ### Available DeepSeek Model Names
 | Model Name | Description | Best For |
@@ -97,6 +104,8 @@ Run all 5 pipelines (`E1`, `E2`, `E2a`, `E2b`, `E2-NoAmend`) on the 48-case gold
 ```powershell
 # Full 48-case run (all pipelines)
 .venv\Scripts\python.exe -m src.evaluation.run_experiments
+or 
+.\.venv\Scripts\python -m src.evaluation.run_experiments --pipelines E1 E2 E2a E2b E2-NoAmend
 
 # Quick 2-case dry run
 .venv\Scripts\python.exe -m src.evaluation.run_experiments --limit 2
@@ -109,7 +118,44 @@ Results (including active model info, per-agent LLM config, `summary.md`, `summa
 
 ---
 
-## 6. Running Unit Tests
+## 6. Quick Start After a PC Restart (2nd, 3rd, 4th+ Runs)
+
+You **do not** need to re-install packages, re-ingest PDFs, or rebuild ChromaDB/BM25 indexes after a restart — everything is saved in `.venv/`, `data/processed/`, and `storage/`.
+
+### Option A — Launch the Streamlit App (Local)
+1. Open PowerShell and navigate to the project folder:
+   ```powershell
+   cd d:\project\aiml507\BD-L-MAIN-RAG
+   ```
+2. Start the app:
+   ```powershell
+   .venv\Scripts\streamlit.exe run app\streamlit_app.py
+   ```
+3. Open `http://localhost:8501` in your browser.
+4. Press `Ctrl+C` in PowerShell when done.
+
+### Option B — Launch with Docker
+1. Start **Docker Desktop** and wait until it is ready.
+2. In PowerShell:
+   ```powershell
+   cd d:\project\aiml507\BD-L-MAIN-RAG
+   docker compose up
+   ```
+   *(Use `docker compose up --build` only if you changed code or dependencies.)*
+3. Open `http://localhost:8501`. Press `Ctrl+C` (or run `docker compose down`) when done.
+
+### Option C — Run Another Benchmark Evaluation
+1. *(Optional)* Update `llm.model` or `llm.agent_models` in `config/settings.yaml` (e.g., `critical_reviewer: "deepseek-v4-pro"`).
+2. Run only the pipeline(s) you want:
+   ```powershell
+   cd d:\project\aiml507\BD-L-MAIN-RAG
+   .venv\Scripts\python.exe -m src.evaluation.run_experiments --pipelines E2
+   ```
+3. New results are saved in a fresh timestamped folder under `storage/runs/eval_<timestamp>/` without overwriting previous runs.
+
+---
+
+## 7. Running Unit Tests
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
