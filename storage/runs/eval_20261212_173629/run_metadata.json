@@ -1,0 +1,44 @@
+{
+  "run_id": "eval_20261212_173629",
+  "timestamp": "20261212_173629",
+  "benchmark_file": "D:\\project\\aiml507\\BD-L-MAIN-RAG\\data\\eval_benchmark\\eval_benchmark.json",
+  "cases_evaluated": 48,
+  "pipelines": [
+    "E2",
+    "E2-NoAmend"
+  ],
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "default_model": "deepseek-chat",
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "agents": {
+      "baseline_e1": "deepseek-chat",
+      "agent_1_query_planner": "deepseek-chat",
+      "adaptive_filter_judge": "deepseek-chat",
+      "agent_2_compliance_analyst": "deepseek-chat",
+      "agent_3_critical_reviewer": "deepseek-v4-pro",
+      "agent_4_evidence_verifier": "deepseek-chat"
+    }
+  },
+  "retrieval": {
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_device": "cpu",
+    "reranker_enabled": false,
+    "reranker_model": null,
+    "bm25_top_k": 15,
+    "dense_top_k": 15,
+    "rrf_k": 60,
+    "merged_top_k": 12,
+    "enable_parent_expansion": true,
+    "enable_amendment_linking": true
+  },
+  "main_rag": {
+    "adaptive_filter_mode": "logprobs",
+    "alpha": 0.5,
+    "min_k": 2,
+    "max_k": 8,
+    "relevance_floor": -1.5,
+    "max_iterations": 2
+  }
+}

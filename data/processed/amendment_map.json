@@ -1,0 +1,934 @@
+{
+  "bla_to_2026": {
+    "BLA_2006_SEC_1": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_3",
+        "amendment_section_number": "3",
+        "operation": "AMENDED",
+        "target_bla_section": "1",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ১ এর সংশোধনা   উক্ত আইনের ধারা ১ এর উপ-ধারা"
+      }
+    ],
+    "BLA_2006_SEC_2": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_81",
+        "amendment_section_number": "81",
+        "operation": "AMENDED",
+        "target_bla_section": "2",
+        "margin_note_bn": "২০০৬ সনের ৪১ নং আইনের ধারা ২ এর সংশোধন"
+      }
+    ],
+    "BLA_2006_SEC_3": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_51",
+        "amendment_section_number": "51",
+        "operation": "AMENDED",
+        "target_bla_section": "3",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩ এর সংশোধন   উক্ত আইনের ধারা ৩ এর"
+      }
+    ],
+    "BLA_2006_SEC_12": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_7",
+        "amendment_section_number": "7",
+        "operation": "AMENDED",
+        "target_bla_section": "12",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১২ এর সংশোধন উক্ত আইনের ধারা ১২ এর উপ-"
+      }
+    ],
+    "BLA_2006_SEC_16": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_9",
+        "amendment_section_number": "9",
+        "operation": "AMENDED",
+        "target_bla_section": "16",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ১৬ এর সংশোধন    উক্ত আইনের ধারা ১৬ এর"
+      }
+    ],
+    "BLA_2006_SEC_17": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_19",
+        "amendment_section_number": "19",
+        "operation": "AMENDED",
+        "target_bla_section": "17",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৭ এর সংশোধন  উক্ত আইনের ধারা ১৭ এর"
+      }
+    ],
+    "BLA_2006_SEC_19": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_11",
+        "amendment_section_number": "11",
+        "operation": "AMENDED",
+        "target_bla_section": "19",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ১৯ এর সংশোধন উক্ত আইনের ধারা ১৯ এ"
+      }
+    ],
+    "BLA_2006_SEC_27": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_13",
+        "amendment_section_number": "13",
+        "operation": "AMENDED",
+        "target_bla_section": "27",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২৭ এর সংশোধন  উক্ত আইনের ধারা ২৭ এর উপ-"
+      }
+    ],
+    "BLA_2006_SEC_46": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_16",
+        "amendment_section_number": "16",
+        "operation": "AMENDED",
+        "target_bla_section": "46",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ৪৬ এর সংশোধন উক্ত আইনের ধারা ৪৬ এর"
+      }
+    ],
+    "BLA_2006_SEC_87": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_17",
+        "amendment_section_number": "17",
+        "operation": "AMENDED",
+        "target_bla_section": "87",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা 8৭ এর সংশোধন"
+      }
+    ],
+    "BLA_2006_SEC_48": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_18",
+        "amendment_section_number": "18",
+        "operation": "AMENDED",
+        "target_bla_section": "48",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ৪৮ এর সংশোধন"
+      }
+    ],
+    "BLA_2006_SEC_81": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_23",
+        "amendment_section_number": "23",
+        "operation": "REPLACED",
+        "target_bla_section": "81",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ৮১ এর প্রতিস্থাপন  উক্ত আইনের ধারা ৮১ এর"
+      }
+    ],
+    "BLA_2006_SEC_82": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_24",
+        "amendment_section_number": "24",
+        "operation": "AMENDED",
+        "target_bla_section": "82",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ৮২ এর সংশোধন  উক্ত আইনের ধারা ৮২ এর উপ-"
+      }
+    ],
+    "BLA_2006_SEC_117": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_27",
+        "amendment_section_number": "27",
+        "operation": "AMENDED",
+        "target_bla_section": "117",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১১৭ এর সংশোধন   উক্ত আইনের ধারা ১১৭"
+      }
+    ],
+    "BLA_2006_SEC_118": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_28",
+        "amendment_section_number": "28",
+        "operation": "AMENDED",
+        "target_bla_section": "118",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১১৮ এর সংশোধন  উক্ত আইনের ধারা ১১৮ এর"
+      }
+    ],
+    "BLA_2006_SEC_139": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_30",
+        "amendment_section_number": "30",
+        "operation": "AMENDED",
+        "target_bla_section": "139",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৩৯ এর সংশোধনউক্ত আইনের ধারা ১৩৯ এর"
+      }
+    ],
+    "BLA_2006_SEC_151ক": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_31",
+        "amendment_section_number": "31",
+        "operation": "INSERTED",
+        "target_bla_section": "151ক",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৫১ক এর সন্নিবেশ"
+      }
+    ],
+    "BLA_2006_SEC_175": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_32",
+        "amendment_section_number": "32",
+        "operation": "REPLACED",
+        "target_bla_section": "175",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৭৫ এর প্রতিস্থাপন   উক্ত আইনের ধারা ১৭৫ এর"
+      }
+    ],
+    "BLA_2006_SEC_179": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_35",
+        "amendment_section_number": "35",
+        "operation": "AMENDED",
+        "target_bla_section": "179",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৭৯ এর সংশোধন  উক্ত আইনের ধারা ১৭৯"
+      }
+    ],
+    "BLA_2006_SEC_182": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_37",
+        "amendment_section_number": "37",
+        "operation": "AMENDED",
+        "target_bla_section": "182",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৮২ এর সংশোধনউক্ত আইনের ধারা ১৮২"
+      }
+    ],
+    "BLA_2006_SEC_184": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_39",
+        "amendment_section_number": "39",
+        "operation": "REPEALED",
+        "target_bla_section": "184",
+        "margin_note_bn": "২০০৬ সনের 83 নং আইনের ধারা ১৮৪ এর বিলুপ্তি   উক্ত আইনের ধারা ১৮৪ বিলুপ্ত"
+      }
+    ],
+    "BLA_2006_SEC_190": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_89",
+        "amendment_section_number": "89",
+        "operation": "AMENDED",
+        "target_bla_section": "190",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ১৯০ এর সংশোধন}  উক্ত আইনের ধারা ১৯০"
+      }
+    ],
+    "BLA_2006_SEC_196খ": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_46",
+        "amendment_section_number": "46",
+        "operation": "INSERTED",
+        "target_bla_section": "196খ",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ১৯৬খ এর সন্নিবেশ"
+      }
+    ],
+    "BLA_2006_SEC_202": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_89_P20_2",
+        "amendment_section_number": "89",
+        "operation": "AMENDED",
+        "target_bla_section": "202",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২০২ এর সংশোধন   উক্ত আইনের ধারা ২০২ এর"
+      }
+    ],
+    "BLA_2006_SEC_204": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_50",
+        "amendment_section_number": "50",
+        "operation": "AMENDED",
+        "target_bla_section": "204",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২০৪ এর সংশোধন   উক্ত আইনের ধারা ২০৪"
+      }
+    ],
+    "BLA_2006_SEC_208": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_51_P21_2",
+        "amendment_section_number": "51",
+        "operation": "AMENDED",
+        "target_bla_section": "208",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২০৮ এর সংশোধন  উক্ত আইনের ধারা ২০৮ এর"
+      }
+    ],
+    "BLA_2006_SEC_213": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_53",
+        "amendment_section_number": "53",
+        "operation": "AMENDED",
+        "target_bla_section": "213",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২১৩ এর সংশোধন   উক্ত আইনের ধারা ২১৩ এ"
+      }
+    ],
+    "BLA_2006_SEC_264": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_56",
+        "amendment_section_number": "56",
+        "operation": "AMENDED",
+        "target_bla_section": "264",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২৬৪ এর সংশোধনউক্ত আইনের ধারা ২৬৪"
+      }
+    ],
+    "BLA_2006_SEC_266": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_57",
+        "amendment_section_number": "57",
+        "operation": "AMENDED",
+        "target_bla_section": "266",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২৬৬ এর সংশোধন   উক্ত আইনের ধারা ২৬৬"
+      }
+    ],
+    "BLA_2006_SEC_283": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_58",
+        "amendment_section_number": "58",
+        "operation": "AMENDED",
+        "target_bla_section": "283",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৮৩ এর সংশোধন}   উক্ত আইনের ধারা ২৮৩ এ"
+      }
+    ],
+    "BLA_2006_SEC_284": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_5",
+        "amendment_section_number": "5",
+        "operation": "AMENDED",
+        "target_bla_section": "284",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২৮৪ এর সংশোধন উক্ত আইনের ধারা ২৮৪ 9"
+      }
+    ],
+    "BLA_2006_SEC_286": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_61",
+        "amendment_section_number": "61",
+        "operation": "AMENDED",
+        "target_bla_section": "286",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৮৬ এর সংশোধন উক্ত আইনের ধারা ২৮৬ এর"
+      }
+    ],
+    "BLA_2006_SEC_289": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_62",
+        "amendment_section_number": "62",
+        "operation": "AMENDED",
+        "target_bla_section": "289",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৮৯ এর সংশোধন   উক্ত আইনের ধারা ২৮৯ এর"
+      }
+    ],
+    "BLA_2006_SEC_290": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_69",
+        "amendment_section_number": "69",
+        "operation": "AMENDED",
+        "target_bla_section": "290",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৯০ এর সংশোধন উক্ত আইনের ধারা ২৯০"
+      }
+    ],
+    "BLA_2006_SEC_292": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_65",
+        "amendment_section_number": "65",
+        "operation": "REPLACED",
+        "target_bla_section": "292",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ২৯২ এর প্রতিস্থাপন  উক্ত আইনের ধারা ২৯২ এর"
+      }
+    ],
+    "BLA_2006_SEC_294": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_66",
+        "amendment_section_number": "66",
+        "operation": "AMENDED",
+        "target_bla_section": "294",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৯৪ এর সংশোধন  উক্ত আইনের ধারা ২৯৪ এর"
+      }
+    ],
+    "BLA_2006_SEC_295": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_67",
+        "amendment_section_number": "67",
+        "operation": "REPLACED",
+        "target_bla_section": "295",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৯৫ এর প্রতিস্থাপনউক্ত আইনের ধারা ২৯৫ এর"
+      }
+    ],
+    "BLA_2006_SEC_296": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_68",
+        "amendment_section_number": "68",
+        "operation": "REPLACED",
+        "target_bla_section": "296",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৯৬ এর প্রতিস্থাপন   উক্ত আইনের ধারা ২৯৬ এর"
+      }
+    ],
+    "BLA_2006_SEC_299": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_69_P25_2",
+        "amendment_section_number": "69",
+        "operation": "REPLACED",
+        "target_bla_section": "299",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ২৯৯ এর প্রতিস্থাপন"
+      }
+    ],
+    "BLA_2006_SEC_307": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_73",
+        "amendment_section_number": "73",
+        "operation": "REPLACED",
+        "target_bla_section": "307",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩০৭ এর প্রতিস্থাপন   উক্ত আইনের ধারা ৩০৭ এর"
+      }
+    ],
+    "BLA_2006_SEC_307ক": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_48",
+        "amendment_section_number": "48",
+        "operation": "INSERTED",
+        "target_bla_section": "307ক",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩০৭ক ও ৩০৭খ এর সন্নিবেশ"
+      }
+    ],
+    "BLA_2006_SEC_317": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_76",
+        "amendment_section_number": "76",
+        "operation": "AMENDED",
+        "target_bla_section": "317",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩১৭ এর সংশোধন   উক্ত আইনের ধারা ৩১৭ এর"
+      }
+    ],
+    "BLA_2006_SEC_318ক": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_47",
+        "amendment_section_number": "47",
+        "operation": "INSERTED",
+        "target_bla_section": "318ক",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩১৮ক এর সন্নিবেশ"
+      }
+    ],
+    "BLA_2006_SEC_319": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_7_P28_2",
+        "amendment_section_number": "7",
+        "operation": "AMENDED",
+        "target_bla_section": "319",
+        "margin_note_bn": "২০০৬ সনের ৪3 নং আইনের ধারা ৩১৯ এর সংশোধন   উক্ত আইনের ধারা ৩১৯"
+      }
+    ],
+    "BLA_2006_SEC_323": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_80",
+        "amendment_section_number": "80",
+        "operation": "AMENDED",
+        "target_bla_section": "323",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩২৩ এর সংশোধনউক্ত আইনের ধারা ৩২৩ এর"
+      }
+    ],
+    "BLA_2006_SEC_332ক": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_83",
+        "amendment_section_number": "83",
+        "operation": "INSERTED",
+        "target_bla_section": "332ক",
+        "margin_note_bn": ""
+      }
+    ],
+    "BLA_2006_SEC_332": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_83",
+        "amendment_section_number": "83",
+        "operation": "INSERTED",
+        "target_bla_section": "332",
+        "margin_note_bn": ""
+      }
+    ],
+    "BLA_2006_SEC_345": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_85",
+        "amendment_section_number": "85",
+        "operation": "AMENDED",
+        "target_bla_section": "345",
+        "margin_note_bn": ""
+      }
+    ],
+    "BLA_2006_SEC_348": [
+      {
+        "amendment_section_id": "ACT_2026_SEC_87",
+        "amendment_section_number": "87",
+        "operation": "AMENDED",
+        "target_bla_section": "348",
+        "margin_note_bn": "২০০৬ সনের ৪২ নং আইনের ধারা ৩৪৮ এর সংশোধনউক্ত আইনের ধারা ৩৪৮ এর"
+      }
+    ]
+  },
+  "act_2026_to_bla": {
+    "ACT_2026_SEC_3": [
+      "BLA_2006_SEC_1"
+    ],
+    "ACT_2026_SEC_81": [
+      "BLA_2006_SEC_2"
+    ],
+    "ACT_2026_SEC_51": [
+      "BLA_2006_SEC_3"
+    ],
+    "ACT_2026_SEC_7": [
+      "BLA_2006_SEC_12"
+    ],
+    "ACT_2026_SEC_9": [
+      "BLA_2006_SEC_16"
+    ],
+    "ACT_2026_SEC_19": [
+      "BLA_2006_SEC_17"
+    ],
+    "ACT_2026_SEC_11": [
+      "BLA_2006_SEC_19"
+    ],
+    "ACT_2026_SEC_13": [
+      "BLA_2006_SEC_27"
+    ],
+    "ACT_2026_SEC_16": [
+      "BLA_2006_SEC_46"
+    ],
+    "ACT_2026_SEC_17": [
+      "BLA_2006_SEC_87"
+    ],
+    "ACT_2026_SEC_18": [
+      "BLA_2006_SEC_48"
+    ],
+    "ACT_2026_SEC_23": [
+      "BLA_2006_SEC_81"
+    ],
+    "ACT_2026_SEC_24": [
+      "BLA_2006_SEC_82"
+    ],
+    "ACT_2026_SEC_27": [
+      "BLA_2006_SEC_117"
+    ],
+    "ACT_2026_SEC_28": [
+      "BLA_2006_SEC_118"
+    ],
+    "ACT_2026_SEC_30": [
+      "BLA_2006_SEC_139"
+    ],
+    "ACT_2026_SEC_31": [
+      "BLA_2006_SEC_151ক"
+    ],
+    "ACT_2026_SEC_32": [
+      "BLA_2006_SEC_175"
+    ],
+    "ACT_2026_SEC_35": [
+      "BLA_2006_SEC_179"
+    ],
+    "ACT_2026_SEC_37": [
+      "BLA_2006_SEC_182"
+    ],
+    "ACT_2026_SEC_39": [
+      "BLA_2006_SEC_184"
+    ],
+    "ACT_2026_SEC_89": [
+      "BLA_2006_SEC_190"
+    ],
+    "ACT_2026_SEC_46": [
+      "BLA_2006_SEC_196খ"
+    ],
+    "ACT_2026_SEC_89_P20_2": [
+      "BLA_2006_SEC_202"
+    ],
+    "ACT_2026_SEC_50": [
+      "BLA_2006_SEC_204"
+    ],
+    "ACT_2026_SEC_51_P21_2": [
+      "BLA_2006_SEC_208"
+    ],
+    "ACT_2026_SEC_53": [
+      "BLA_2006_SEC_213"
+    ],
+    "ACT_2026_SEC_56": [
+      "BLA_2006_SEC_264"
+    ],
+    "ACT_2026_SEC_57": [
+      "BLA_2006_SEC_266"
+    ],
+    "ACT_2026_SEC_58": [
+      "BLA_2006_SEC_283"
+    ],
+    "ACT_2026_SEC_5": [
+      "BLA_2006_SEC_284"
+    ],
+    "ACT_2026_SEC_61": [
+      "BLA_2006_SEC_286"
+    ],
+    "ACT_2026_SEC_62": [
+      "BLA_2006_SEC_289"
+    ],
+    "ACT_2026_SEC_69": [
+      "BLA_2006_SEC_290"
+    ],
+    "ACT_2026_SEC_65": [
+      "BLA_2006_SEC_292"
+    ],
+    "ACT_2026_SEC_66": [
+      "BLA_2006_SEC_294"
+    ],
+    "ACT_2026_SEC_67": [
+      "BLA_2006_SEC_295"
+    ],
+    "ACT_2026_SEC_68": [
+      "BLA_2006_SEC_296"
+    ],
+    "ACT_2026_SEC_69_P25_2": [
+      "BLA_2006_SEC_299"
+    ],
+    "ACT_2026_SEC_73": [
+      "BLA_2006_SEC_307"
+    ],
+    "ACT_2026_SEC_48": [
+      "BLA_2006_SEC_307ক"
+    ],
+    "ACT_2026_SEC_76": [
+      "BLA_2006_SEC_317"
+    ],
+    "ACT_2026_SEC_47": [
+      "BLA_2006_SEC_318ক"
+    ],
+    "ACT_2026_SEC_7_P28_2": [
+      "BLA_2006_SEC_319"
+    ],
+    "ACT_2026_SEC_80": [
+      "BLA_2006_SEC_323"
+    ],
+    "ACT_2026_SEC_83": [
+      "BLA_2006_SEC_332ক",
+      "BLA_2006_SEC_332"
+    ],
+    "ACT_2026_SEC_85": [
+      "BLA_2006_SEC_345"
+    ],
+    "ACT_2026_SEC_87": [
+      "BLA_2006_SEC_348"
+    ]
+  },
+  "bla_to_blr_rules": {
+    "BLA_2006_SEC_25": [
+      "BLR_2015_RULE_30"
+    ],
+    "BLA_2006_SEC_31": [
+      "BLR_2015_RULE_31"
+    ],
+    "BLA_2006_SEC_12": [
+      "BLR_2015_RULE_32"
+    ],
+    "BLA_2006_SEC_20": [
+      "BLR_2015_RULE_32"
+    ],
+    "BLA_2006_SEC_33": [
+      "BLR_2015_RULE_33"
+    ],
+    "BLA_2006_SEC_46": [
+      "BLR_2015_RULE_38"
+    ],
+    "BLA_2006_SEC_47": [
+      "BLR_2015_RULE_39"
+    ],
+    "BLA_2006_SEC_51": [
+      "BLR_2015_RULE_40",
+      "BLR_2015_RULE_41",
+      "BLR_2015_RULE_42",
+      "BLR_2015_RULE_43",
+      "BLR_2015_RULE_44"
+    ],
+    "BLA_2006_SEC_52": [
+      "BLR_2015_RULE_45",
+      "BLR_2015_RULE_48"
+    ],
+    "BLA_2006_SEC_53": [
+      "BLR_2015_RULE_46"
+    ],
+    "BLA_2006_SEC_54": [
+      "BLR_2015_RULE_47"
+    ],
+    "BLA_2006_SEC_17": [
+      "BLR_2015_RULE_49"
+    ],
+    "BLA_2006_SEC_58": [
+      "BLR_2015_RULE_50"
+    ],
+    "BLA_2006_SEC_59": [
+      "BLR_2015_RULE_51"
+    ],
+    "BLA_2006_SEC_60": [
+      "BLR_2015_RULE_52"
+    ],
+    "BLA_2006_SEC_61": [
+      "BLR_2015_RULE_53"
+    ],
+    "BLA_2006_SEC_62": [
+      "BLR_2015_RULE_54",
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_10": [
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_63": [
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_64": [
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_68": [
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_70": [
+      "BLR_2015_RULE_55"
+    ],
+    "BLA_2006_SEC_77": [
+      "BLR_2015_RULE_65",
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_79": [
+      "BLR_2015_RULE_65",
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_82": [
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_89": [
+      "BLR_2015_RULE_2",
+      "BLR_2015_RULE_79"
+    ],
+    "BLA_2006_SEC_2": [
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_76": [
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_90": [
+      "BLR_2015_RULE_80",
+      "BLR_2015_RULE_81"
+    ],
+    "BLA_2006_SEC_183": [
+      "BLR_2015_RULE_81"
+    ],
+    "BLA_2006_SEC_91": [
+      "BLR_2015_RULE_86",
+      "BLR_2015_RULE_3"
+    ],
+    "BLA_2006_SEC_93": [
+      "BLR_2015_RULE_87",
+      "BLR_2015_RULE_92"
+    ],
+    "BLA_2006_SEC_98": [
+      "BLR_2015_RULE_97"
+    ],
+    "BLA_2006_SEC_99": [
+      "BLR_2015_RULE_98"
+    ],
+    "BLA_2006_SEC_108": [
+      "BLR_2015_RULE_99",
+      "BLR_2015_RULE_102"
+    ],
+    "BLA_2006_SEC_101": [
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_103": [
+      "BLR_2015_RULE_100",
+      "BLR_2015_RULE_101"
+    ],
+    "BLA_2006_SEC_104": [
+      "BLR_2015_RULE_101"
+    ],
+    "BLA_2006_SEC_100": [
+      "BLR_2015_RULE_102"
+    ],
+    "BLA_2006_SEC_110": [
+      "BLR_2015_RULE_104"
+    ],
+    "BLA_2006_SEC_115": [
+      "BLR_2015_RULE_106",
+      "BLR_2015_RULE_109"
+    ],
+    "BLA_2006_SEC_117": [
+      "BLR_2015_RULE_107"
+    ],
+    "BLA_2006_SEC_124": [
+      "BLR_2015_RULE_3",
+      "BLR_2015_RULE_4"
+    ],
+    "BLA_2006_SEC_161": [
+      "BLR_2015_RULE_4"
+    ],
+    "BLA_2006_SEC_126": [
+      "BLR_2015_RULE_115"
+    ],
+    "BLA_2006_SEC_127": [
+      "BLR_2015_RULE_116"
+    ],
+    "BLA_2006_SEC_138": [
+      "BLR_2015_RULE_120"
+    ],
+    "BLA_2006_SEC_139": [
+      "BLR_2015_RULE_3"
+    ],
+    "BLA_2006_SEC_153": [
+      "BLR_2015_RULE_5"
+    ],
+    "BLA_2006_SEC_154": [
+      "BLR_2015_RULE_135"
+    ],
+    "BLA_2006_SEC_155": [
+      "BLR_2015_RULE_3",
+      "BLR_2015_RULE_137",
+      "BLR_2015_RULE_138",
+      "BLR_2015_RULE_2",
+      "BLR_2015_RULE_140",
+      "BLR_2015_RULE_154"
+    ],
+    "BLA_2006_SEC_162": [
+      "BLR_2015_RULE_6"
+    ],
+    "BLA_2006_SEC_158": [
+      "BLR_2015_RULE_141"
+    ],
+    "BLA_2006_SEC_159": [
+      "BLR_2015_RULE_141"
+    ],
+    "BLA_2006_SEC_160": [
+      "BLR_2015_RULE_143",
+      "BLR_2015_RULE_2"
+    ],
+    "BLA_2006_SEC_170": [
+      "BLR_2015_RULE_147"
+    ],
+    "BLA_2006_SEC_151": [
+      "BLR_2015_RULE_153"
+    ],
+    "BLA_2006_SEC_167": [
+      "BLR_2015_RULE_160"
+    ],
+    "BLA_2006_SEC_164": [
+      "BLR_2015_RULE_165"
+    ],
+    "BLA_2006_SEC_179": [
+      "BLR_2015_RULE_168",
+      "BLR_2015_RULE_169"
+    ],
+    "BLA_2006_SEC_176": [
+      "BLR_2015_RULE_4"
+    ],
+    "BLA_2006_SEC_180": [
+      "BLR_2015_RULE_3"
+    ],
+    "BLA_2006_SEC_181": [
+      "BLR_2015_RULE_170"
+    ],
+    "BLA_2006_SEC_182": [
+      "BLR_2015_RULE_171"
+    ],
+    "BLA_2006_SEC_189": [
+      "BLR_2015_RULE_172"
+    ],
+    "BLA_2006_SEC_201": [
+      "BLR_2015_RULE_176"
+    ],
+    "BLA_2006_SEC_202": [
+      "BLR_2015_RULE_177",
+      "BLR_2015_RULE_179",
+      "BLR_2015_RULE_181"
+    ],
+    "BLA_2006_SEC_205": [
+      "BLR_2015_RULE_183"
+    ],
+    "BLA_2006_SEC_210": [
+      "BLR_2015_RULE_203"
+    ],
+    "BLA_2006_SEC_232": [
+      "BLR_2015_RULE_211"
+    ],
+    "BLA_2006_SEC_28": [
+      "BLR_2015_RULE_215"
+    ],
+    "BLA_2006_SEC_214": [
+      "BLR_2015_RULE_217"
+    ],
+    "BLA_2006_SEC_234": [
+      "BLR_2015_RULE_226"
+    ],
+    "BLA_2006_SEC_235": [
+      "BLR_2015_RULE_226"
+    ],
+    "BLA_2006_SEC_242": [
+      "BLR_2015_RULE_233"
+    ],
+    "BLA_2006_SEC_248": [
+      "BLR_2015_RULE_234"
+    ],
+    "BLA_2006_SEC_264": [
+      "BLR_2015_RULE_257"
+    ],
+    "BLA_2006_SEC_273": [
+      "BLR_2015_RULE_303"
+    ],
+    "BLA_2006_SEC_276": [
+      "BLR_2015_RULE_329"
+    ],
+    "BLA_2006_SEC_277": [
+      "BLR_2015_RULE_334"
+    ],
+    "BLA_2006_SEC_5": [
+      "BLR_2015_RULE_336"
+    ],
+    "BLA_2006_SEC_317": [
+      "BLR_2015_RULE_350"
+    ],
+    "BLA_2006_SEC_325": [
+      "BLR_2015_RULE_352"
+    ],
+    "BLA_2006_SEC_327": [
+      "BLR_2015_RULE_361"
+    ],
+    "BLA_2006_SEC_333": [
+      "BLR_2015_RULE_362"
+    ],
+    "BLA_2006_SEC_337": [
+      "BLR_2015_RULE_363"
+    ],
+    "BLA_2006_SEC_346": [
+      "BLR_2015_RULE_365"
+    ],
+    "BLA_2006_SEC_353": [
+      "BLR_2015_RULE_367"
+    ]
+  },
+  "conflicting_blr_rules": {
+    "BLR_2015_RULE_32": [
+      "ACT_2026_SEC_7"
+    ],
+    "BLR_2015_RULE_38": [
+      "ACT_2026_SEC_16"
+    ],
+    "BLR_2015_RULE_49": [
+      "ACT_2026_SEC_19"
+    ],
+    "BLR_2015_RULE_2": [
+      "ACT_2026_SEC_24",
+      "ACT_2026_SEC_81"
+    ],
+    "BLR_2015_RULE_107": [
+      "ACT_2026_SEC_27"
+    ],
+    "BLR_2015_RULE_3": [
+      "ACT_2026_SEC_30"
+    ],
+    "BLR_2015_RULE_168": [
+      "ACT_2026_SEC_35"
+    ],
+    "BLR_2015_RULE_169": [
+      "ACT_2026_SEC_35"
+    ],
+    "BLR_2015_RULE_171": [
+      "ACT_2026_SEC_37"
+    ],
+    "BLR_2015_RULE_177": [
+      "ACT_2026_SEC_89_P20_2"
+    ],
+    "BLR_2015_RULE_179": [
+      "ACT_2026_SEC_89_P20_2"
+    ],
+    "BLR_2015_RULE_181": [
+      "ACT_2026_SEC_89_P20_2"
+    ],
+    "BLR_2015_RULE_257": [
+      "ACT_2026_SEC_56"
+    ],
+    "BLR_2015_RULE_350": [
+      "ACT_2026_SEC_76"
+    ]
+  },
+  "stats": {
+    "bla_sections_amended_by_2026": 49,
+    "act_2026_linked_sections": 48,
+    "bla_sections_with_blr_rules": 88,
+    "blr_rules_conflicting_with_2026": 14
+  }
+}

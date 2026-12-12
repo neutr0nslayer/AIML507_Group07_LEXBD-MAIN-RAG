@@ -1,0 +1,29 @@
+{
+  "bla_2006": {
+    "total_items": 320,
+    "sections": 320,
+    "schedules": 0
+  },
+  "blr_2015": {
+    "total_items": 444,
+    "rules": 356,
+    "schedules": 7,
+    "form_stubs": 81
+  },
+  "act_2026": {
+    "total_sections": 58,
+    "translated_en": 58,
+    "note": "OK"
+  },
+  "amendment_map_stats": {
+    "bla_sections_amended_by_2026": 49,
+    "act_2026_linked_sections": 48,
+    "bla_sections_with_blr_rules": 88,
+    "blr_rules_conflicting_with_2026": 14
+  },
+  "chunks": {
+    "total_chunks": 941,
+    "max_token_count": 782,
+    "avg_token_count": 211.1
+  }
+}
