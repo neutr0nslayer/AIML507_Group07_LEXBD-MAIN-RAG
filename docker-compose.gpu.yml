@@ -1,0 +1,35 @@
+# Optional NVIDIA GPU override (8 GB VRAM) for faster BAAI/bge-m3 & reranker inference:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  app:
+    environment:
+      - EMBEDDING_DEVICE=cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  ingest:
+    environment:
+      - EMBEDDING_DEVICE=cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  eval:
+    environment:
+      - EMBEDDING_DEVICE=cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

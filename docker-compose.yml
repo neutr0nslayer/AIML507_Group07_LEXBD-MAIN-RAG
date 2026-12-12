@@ -1,0 +1,85 @@
+services:
+  chromadb:
+    image: chromadb/chroma:0.5.20
+    container_name: bd-main-rag-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./storage/chroma_db:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/api/v1/heartbeat || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bd-main-rag-app
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - CHROMA_MODE=http
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    volumes:
+      - ./LAW:/app/LAW:ro
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["ingest"]
+    env_file:
+      - .env
+    environment:
+      - CHROMA_MODE=http
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    volumes:
+      - ./LAW:/app/LAW:ro
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    command: ["python", "-m", "src.ingestion.build_index"]
+
+  eval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["eval"]
+    env_file:
+      - .env
+    environment:
+      - CHROMA_MODE=http
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    volumes:
+      - ./LAW:/app/LAW:ro
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    command: ["python", "-m", "src.evaluation.run_experiments"]
+
+volumes:
+  hf_cache:

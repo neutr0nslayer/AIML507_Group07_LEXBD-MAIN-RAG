@@ -1,3 +1,75 @@
 agent_RP.md
 project_plan.md
 /LAW
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated runtime data & indexes (keep directory placeholders)
+storage/chroma_db/*
+!storage/chroma_db/.gitkeep
+storage/bm25_index/*
+!storage/bm25_index/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/runs/*
+!storage/runs/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated runtime data & indexes (keep directory placeholders)
+storage/chroma_db/*
+!storage/chroma_db/.gitkeep
+storage/bm25_index/*
+!storage/bm25_index/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/runs/*
+!storage/runs/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
