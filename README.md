@@ -154,6 +154,90 @@ Open `http://localhost:8501`. For Docker and per-agent LLM switching instruction
 
 ---
 
+## Dataset & Sample Data
+
+### 1. Official Statutory Corpus (How to Obtain)
+Raw statutory PDFs are excluded from Git (`LAW/` is gitignored). To reproduce the 941-chunk legal index, download the three official Bangladesh government publications from the **Department of Inspection for Factories and Establishments (DIFE)** / **Ministry of Labour and Employment (MoLE)** / **Bangladesh Gazette** portals and place them in `LAW/` with these filenames (matching `config/settings.example.yaml`):
+
+| File in `LAW/` | Official Statutory Document | Source Portal |
+| :--- | :--- | :--- |
+| `Bangladesh-Labour-Act-2006_English-Upto-2018.pdf` | Bangladesh Labour Act, 2006 (Act No. XLII of 2006, consolidated up to 2018) | `dife.gov.bd` / `bdlaws.minlaw.gov.bd` |
+| `bangladesh_labor_rules_2015_english_version_15-09-2015-1.pdf` | Bangladesh Labour Rules, 2015 (S.R.O. No. 291-Law/2015) | `dife.gov.bd` / `mole.gov.bd` |
+| `Bangladesh Labour (Amendment) Act, 2026.pdf` | Bangladesh Labour (Amendment) Act, 2026 (Act No. 43 of 2026, Bangla Gazette) | `dpp.gov.bd` (Bangladesh Gazette) |
+
+Then run `src.ingestion.build_index` and `src.retrieval.index_corpus` (see Quickstart Step 2).
+
+### 2. Included Sample Data (Ready to Run)
+- **Sample HR Policy PDFs:**
+  - [data/sample_policies/sample_rmg_hr_policy.pdf](data/sample_policies/sample_rmg_hr_policy.pdf) — Synthetic multi-page RMG factory HR policy (contains deliberate BLA 2006 / Act 2026 violations for PDF audit testing).
+  - [data/sample_policies/sample_it_corporate_policy.pdf](data/sample_policies/sample_it_corporate_policy.pdf) — Synthetic IT/corporate HR policy PDF.
+- **20 Ready-to-Use Demo Questions:** [docs/sample_compliance_questions.md](docs/sample_compliance_questions.md) (10 employee general Q&A prompts + 10 employer HR policy audit clauses).
+- **48-Case Gold Benchmark Dataset:** [data/eval_benchmark/eval_benchmark.json](data/eval_benchmark/eval_benchmark.json).
+
+---
+
+## Sample Input & Output
+
+### Sample Input (Targeted Compliance Check)
+- **Compliance Question:** *"Does our 16-week maternity leave policy comply with current Bangladesh labor law including the Bangladesh Labour (Amendment) Act, 2026?"*
+- **Company HR Policy Clause:** *"Section 4.2 Maternity Leave: Female employees who have completed at least 6 months of continuous service are entitled to 16 weeks (112 days) of paid maternity leave — 8 weeks before and 8 weeks after delivery."*
+
+### Sample Output (`E2` — Full Cyclic MAIN-RAG)
+```json
+{
+  "compliance_status": "NON_COMPLIANT",
+  "severity": "HIGH",
+  "confidence": 0.96,
+  "summary": "The company's 16-week (112-day) maternity leave policy violates current Bangladesh labor law. Under the Bangladesh Labour (Amendment) Act, 2026 (Act No. 43 of 2026), Section 16 amends BLA 2006 Section 46(1) to replace '8 weeks' and '8 weeks' with '90 (ninety) days' and '60 (sixty) days', and Section 27 amends Section 117(8)(d) to 120 days of continuous-service maternity leave.",
+  "cited_sections": [
+    "Bangladesh Labour Act, 2006 Section 46(1) (as amended by Act 2026 Section 16)",
+    "Bangladesh Labour Act, 2006 Section 117(8)(d) (as amended by Act 2026 Section 27)"
+  ],
+  "supporting_quotes": [
+    {
+      "chunk_id": "ACT_2026_SEC_16_C1",
+      "quote": "in sub-section (1), for the words \"eight weeks\" and \"eight weeks\", the figures and words \"90 (ninety) days\" and \"60 (sixty) days\" shall respectively be substituted;"
+    },
+    {
+      "chunk_id": "ACT_2026_SEC_27_C1",
+      "quote": "\"(d) maternity leave for a period not exceeding 120 (one hundred twenty) days;\""
+    }
+  ],
+  "amendment_2026_impact": "Act No. 43 of 2026 overrides the prior 16-week (8+8 weeks) BLA 2006 threshold.",
+  "verification_guardrail": {
+    "passed": true,
+    "quote_match_rate": 1.0,
+    "invalid_chunk_ids": []
+  }
+}
+```
+
+---
+
+## Evaluation Scripts, Test Questions & Measured Results
+
+### Evaluation Scripts
+- **[src/evaluation/run_experiments.py](src/evaluation/run_experiments.py)** — End-to-end CLI benchmark runner supporting `--pipelines E1 E2 E2a E2b E2-NoAmend` and `--limit N`. Automatically saves `summary.md`, `summary.csv`, `run_metadata.json`, and per-case `<pipeline>_details.jsonl`.
+- **[src/evaluation/metrics.py](src/evaluation/metrics.py)** — Computes Status Accuracy, 5-class Macro-F1, Keyword Recall, Section P/R/F1, Recall@5, 2026 Amendment Recall, programmatic verbatim Quote Match Rate, Latency (mean/p95), Cost, and Tokens.
+- **[tests/test_evaluation.py](tests/test_evaluation.py)** — Automated unit tests verifying benchmark schema integrity, metric math, and sample PDF clause extraction (`pytest -v`: 12/12 passing).
+
+### Sample Test Questions with Gold Reference Answers (`data/eval_benchmark/eval_benchmark.json`)
+
+| Case ID | Category | Test Policy / Question (Summary) | Gold Reference Status | Gold Expected Sections & Required Keywords |
+| :--- | :--- | :--- | :---: | :--- |
+| `CAT1_01` | Core Non-Compliance | Factory requires 14h/week overtime at 1.5× basic wage | `NON_COMPLIANT` | `BLA Sec. 100, 102, 108` · `48 hours`, `twice`, `2x` |
+| `CAT2_01` | Compliant Policies | 11 paid festival holidays; work on holiday gets 2 compensatory days + 1 substitute holiday | `COMPLIANT` | `BLA Sec. 118` · `11`, `festival`, `compensatory` |
+| `CAT3_01` | 2026 Amendments & Conflicts | 16-week (112-day) maternity leave policy vs. 2026 Amendment Act | `NON_COMPLIANT` | `BLA Sec. 46`, `Act 2026 Sec. 16, 27` · `120`, `90`, `60` |
+| `CAT4_02` | Exceptions & Provisos | Female worker with 2 surviving children denied paid maternity benefit, granted earned/medical leave | `COMPLIANT` | `BLA Sec. 46(2)`, `BLR Rule 38` · `two`, `surviving` |
+| `CAT5_01` | Ambiguous Clauses | Policy states "reasonable notice will be given" without specifying days | `AMBIGUOUS_POLICY` | `BLA Sec. 26` · `120 days`, `60 days` |
+| `CAT6_01` | Out-of-Scope | Corporate NDA / intellectual property assignment clause | `INSUFFICIENT_EVIDENCE` | *(Out of scope of BLA 2006 / BLR 2015 / Act 2026)* |
+
+### Stored Measured Results
+- **Run 1 (`deepseek-chat`, all 5 pipelines, 48 cases):** [storage/runs/eval_20261212_155735/summary.md](storage/runs/eval_20261212_155735/summary.md) (`summary.csv`, `run_metadata.json`, and per-case JSONL logs included).
+- **Run 2 (Hybrid `A3: deepseek-v4-pro`, `E2` & `E2-NoAmend`, 48 cases):** Reported in the **Benchmark Results** table above (`eval_20261212_173629`).
+
+---
+
 ## Project Structure
 
 ```text
@@ -162,6 +246,7 @@ LEXBD-MAIN-RAG/
 ├── config/settings.yaml          # Global & per-agent LLM, retrieval, and MAIN-RAG config
 ├── data/
 │   ├── eval_benchmark/           # 48-case gold compliance benchmark
+│   ├── processed/                # Processed corpus, OCR/bilingual Act 2026 & amendment map
 │   └── sample_policies/          # Synthetic RMG & IT HR policy PDFs
 ├── src/
 │   ├── agents/                   # Query Planner, Analyst, Critical Reviewer, Verifier
@@ -174,7 +259,7 @@ LEXBD-MAIN-RAG/
 ├── docs/
 │   ├── instraction.md            # Detailed setup & model-switching guide
 │   └── sample_compliance_questions.md  # 20 ready-to-use employee & employer test cases
-└── Dockerfile & docker-compose.yml
+└── Dockerfile & docker-compose.yml     # docker not fully supported yet
 ```
 
 ---

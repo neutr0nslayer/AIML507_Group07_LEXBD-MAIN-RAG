@@ -12,7 +12,9 @@ from src.schemas import AmendmentOp, AmendmentReference, RawLegalSection
 logger = logging.getLogger(__name__)
 
 # Matches Bangla margin notes like: "২০০৬ সনের ৪২ নং আইনের ধারা ১১৮ এর সংশোধন"
+#SUPER
 _BN_TARGET_SEC_RE = re.compile(r"ধারা\s+([০-৯0-9]+[ক-হA-Za-z]?)")
+#FALLBACK
 _EN_TARGET_SEC_RE = re.compile(r"\bsection\s+(\d+[A-Z]?)\b", re.IGNORECASE)
 
 

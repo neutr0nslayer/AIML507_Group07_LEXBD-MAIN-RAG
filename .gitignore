@@ -1,6 +1,8 @@
 docs/agent_RP.md
 docs/project_plan.md
 docs/TECHNICAL_SPEC.md
+docs/DEFENSE_PREP.md
+docs/CODEBASE_AND_EVAL_GUIDE.md
 
 # Secrets & local env
 .env
