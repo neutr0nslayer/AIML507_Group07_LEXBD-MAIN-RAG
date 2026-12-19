@@ -43,6 +43,8 @@ storage/runs/*
 !storage/runs/eval_20261212_155735/**
 !storage/runs/eval_20261212_173629/
 !storage/runs/eval_20261212_173629/**
+!storage/runs/eval_20261212_173629/
+!storage/runs/eval_20261212_173629/**
 data/processed/*
 !data/processed/.gitkeep
 !data/processed/*
