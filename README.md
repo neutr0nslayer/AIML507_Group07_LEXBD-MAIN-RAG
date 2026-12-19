@@ -12,12 +12,12 @@ Built for **AIML 507** (East-West University — Group 07).
 
 | Resource | Link / Path |
 | :--- | :--- |
-| **GitHub Repository** | https://github.com/neutr0nslayer/BD-L-MAIN-RAG |
-| **IEEE Report (PDF)** | [report/GROUP07_Report.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/report/GROUP07_Report.pdf) |
-| **Slide (PDF)** | [slides/GROUP07_Slides.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/slides/GROUP07_Slides.pdf) |
-| **Interactive Web App (Streamlit)** | [app/streamlit_app.py](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/app/streamlit_app.py) (`streamlit run app/streamlit_app.py`) |
-| **Benchmark & Sample Data** | **48-Case Gold Suite:** [eval_benchmark.json](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/eval_benchmark/eval_benchmark.json) <br> **20 Sample Queries:** [sample_compliance_questions.md](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/docs/sample_compliance_questions.md) <br> **Sample Policy PDFs:** [RMG Policy](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/sample_policies/sample_rmg_hr_policy.pdf) \| [IT Policy](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/sample_policies/sample_it_corporate_policy.pdf) |
-| **Measured Benchmark Results** | **Run 1 (`deepseek-chat`):** [summary.md](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.md) \| [summary.csv](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.csv) <br> **Run 2 (`A3: deepseek-v4-pro`):** [summary.md](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_173629/summary.md) \| [summary.csv](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_173629/summary.csv) |
+| **GitHub Repository** | https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG |
+| **IEEE Report (PDF)** | [report/GROUP07_Report.pdf](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/report/GROUP07_Report.pdf) |
+| **Slide (PDF)** | [slides/GROUP07_Slides.pdf](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/slides/GROUP07_Slides.pdf) |
+| **Interactive Web App (Streamlit)** | [app/streamlit_app.py](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/app/streamlit_app.py) (`streamlit run app/streamlit_app.py`) |
+| **Benchmark & Sample Data** | **48-Case Gold Suite:** [eval_benchmark.json](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/data/eval_benchmark/eval_benchmark.json) <br> **20 Sample Queries:** [sample_compliance_questions.md](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/docs/sample_compliance_questions.md) <br> **Sample Policy PDFs:** [RMG Policy](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/data/sample_policies/sample_rmg_hr_policy.pdf) \| [IT Policy](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/data/sample_policies/sample_it_corporate_policy.pdf) |
+| **Measured Benchmark Results** | **Run 1 (`deepseek-chat`):** [summary.md](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.md) \| [summary.csv](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.csv) <br> **Run 2 (`A3: deepseek-v4-pro`):** [summary.md](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.md) \| [summary.csv](https://github.com/neutr0nslayer/AIML507_Group07_LEXBD-MAIN-RAG/blob/main/storage/runs/eval_20261212_173629/summary.csv) |
 
 ---
 
