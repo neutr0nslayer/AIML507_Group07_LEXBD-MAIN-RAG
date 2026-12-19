@@ -4,7 +4,22 @@
 
 `LEXBD-MAIN-RAG` is an evidence-grounded, multi-agent RAG system that audits company HR policies against **Bangladesh Labor Law** — combining the **Bangladesh Labour Act, 2006 (consolidated up to 2018)**, the **Bangladesh Labour Rules, 2015**, and the **Bangladesh Labour (Amendment) Act, 2026 (Act No. 43 of 2026)**.
 
-Built for **AIML 507** (East-West University).
+Built for **AIML 507** (East-West University — Group 07).
+
+---
+
+## Project Resources & Deliverables
+
+| Resource | Link / Path |
+| :--- | :--- |
+| **GitHub Repository** | https://github.com/neutr0nslayer/BD-L-MAIN-RAG |
+| **IEEE Technical Report (PDF)** | [report/GROUP07_Report.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/report/GROUP07_Report.pdf) |
+| **Final Demonstration Slides (PDF)** | [slides/GROUP07_Slides.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/slides/GROUP07_Slides.pdf) |
+| **48-Case Gold Evaluation Benchmark** | [data/eval_benchmark/eval_benchmark.json](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/eval_benchmark/eval_benchmark.json) |
+| **Sample Demonstration Queries (20 Cases)** | [docs/sample_compliance_questions.md](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/docs/sample_compliance_questions.md) |
+| **Sample HR Policy PDFs (RMG & IT)** | [sample_rmg_hr_policy.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/sample_policies/sample_rmg_hr_policy.pdf) \| [sample_it_corporate_policy.pdf](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/data/sample_policies/sample_it_corporate_policy.pdf) |
+| **Measured Benchmark Results (Run 1)** | [storage/runs/eval_20261212_155735/summary.md](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.md) \| [summary.csv](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/storage/runs/eval_20261212_155735/summary.csv) |
+| **Interactive Web App (Streamlit)** | [app/streamlit_app.py](https://github.com/neutr0nslayer/BD-L-MAIN-RAG/blob/main/app/streamlit_app.py) (`streamlit run app/streamlit_app.py`) |
 
 ---
 

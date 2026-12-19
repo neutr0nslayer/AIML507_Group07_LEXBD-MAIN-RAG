@@ -23,7 +23,7 @@ from src.retrieval.hybrid_retriever import HybridRetriever
 from src.schemas import LegalChunk, PolicyClause
 
 st.set_page_config(
-    page_title="BD-L-MAIN-RAG | Bangladesh Labor Law Compliance",
+    page_title="LEXBD-MAIN-RAG | Bangladesh Labor Law Compliance",
     page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -484,7 +484,7 @@ def _run_pipeline(
 
 
 def main() -> None:
-    st.title("⚖️ BD-L-MAIN-RAG — Bangladesh Labor Law Compliance Analyzer")
+    st.title("⚖️ LEXBD-MAIN-RAG — Bangladesh Labor Law Compliance Analyzer")
     st.caption(
         "Multi-Agent Filtering RAG (MAIN-RAG) grounded in the Bangladesh Labour Act 2006 (upto 2018), "
         "Bangladesh Labour Rules 2015, and Bangladesh Labour (Amendment) Act 2026."
